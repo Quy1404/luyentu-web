@@ -1303,7 +1303,16 @@ const AiEng = {
 
     const AI_MODEL = 'gemini-4-hydrogen';
     const url = 'https://generativelanguage.googleapis.com/v1beta/interactions';
-    const body = { model: AI_MODEL, input };
+    const body = {
+      model: AI_MODEL,
+      input,
+      // Hạ mức suy nghĩ để tăng tốc; không kèm tools google_search
+      // Nếu Playground có mức thấp hơn (vd. 'minimal'), có thể thay 'low' bằng mức đó
+      generation_config: {
+        thinking_level: 'low',
+        max_output_tokens: 4096
+      }
+    };
 
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 25000);
@@ -1325,7 +1334,7 @@ const AiEng = {
           const errJson = await res.json();
           detail = errJson?.error?.message || errJson?.message || '';
         } catch {}
-        throw new Error(`Lỗi AI (${res.status}): ${detail || 'Kiểm tra lại API Key hoặc model.'}`);
+        throw new Error(`Lỗi AI (${res.status}): ${detail || 'Kiểm tra lại API Key, model hoặc thinking_level.'}`);
       }
 
       const j = await res.json();
@@ -1340,7 +1349,7 @@ const AiEng = {
         .join('\n')
         .trim();
 
-      // Dự phòng nếu sau này đổi sang model/endpoint trả outputs hoặc candidates
+      // Dự phòng nếu sau này đổi sang model/endpoint khác
       const outputs = Array.isArray(j?.outputs) ? j.outputs : [];
       const textFromOutputs = outputs
         .filter(o => o?.type === 'text' && typeof o?.text === 'string')
@@ -1360,13 +1369,8 @@ const AiEng = {
       return expectJson ? this.parse(txt) : txt.trim();
     } catch (err) {
       if (err?.name === 'AbortError') {
-        throw new Error('AI phản hồi quá lâu (quá 25 giây). Hãy thử lại hoặc đổi model nhẹ hơn.');
+        throw new Error('AI phản hồi quá lâu (quá 25 giây). Hãy thử lại hoặc kiểm tra model/thinking_level.');
       }
-      throw err;
-    } finally {
-      clearTimeout(timer);
-    }
-  },
   async enrichOne(term) {
     return await this.call([{ text: `Provide English vocabulary details for Vietnamese learner for "${term}". Return ONLY JSON object: {"ipa":"/.../","meaning":"Vietnamese meaning","pos":"noun/verb/adj/adv/phrase","example":"1 short natural English sentence","note":"synonym/usage tip in Vietnamese"}` }], true);
   },
