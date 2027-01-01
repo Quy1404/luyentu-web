@@ -1,0 +1,2470 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>LuyệnTừ - Học Từ Vựng Tiếng Anh Trực Tuyến</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --bg: #f6f8fb;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --border: #e2e8f0;
+    --lip: #cbd5e1;
+    --text: #111827;
+    --muted: #64748b;
+
+    --green: #16a34a; --green-lip: #15803d; --green-soft: #dcfce7; --green-ink: #15803d;
+    --sky: #0ea5e9;   --sky-lip: #0284c7;   --sky-soft: #e0f2fe;   --sky-ink: #0369a1;
+    --orange: #f97316;--orange-lip: #c2410c;--orange-soft: #ffedd5;--orange-ink: #c2410c;
+    --violet: #6366f1;--violet-lip: #4338ca;--violet-soft: #e0e7ff;--violet-ink: #4338ca;
+    --purple: #8b5cf6;--purple-lip: #6d28d9;--purple-soft: #ede9fe;--purple-ink: #6d28d9;
+    --yellow: #eab308;--yellow-lip: #a16207;--yellow-soft: #fef9c3;--yellow-ink: #a16207;
+    --rose: #f43f5e;  --rose-lip: #be123c;  --rose-soft: #ffe4e6;  --rose-ink: #be123c;
+    --teal: #14b8a6;  --teal-lip: #0f766e;  --teal-soft: #ccfbf1;  --teal-ink: #0f766e;
+  }
+  html.dark {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #0f172a;
+    --border: #334155;
+    --lip: #0b1120;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --green-soft: rgba(22,163,74,0.22);  --green-ink: #4ade80;
+    --sky-soft: rgba(14,165,233,0.2);    --sky-ink: #38bdf8;
+    --orange-soft: rgba(249,115,22,0.2); --orange-ink: #fb923c;
+    --violet-soft: rgba(99,102,241,0.24);--violet-ink: #a5b4fc;
+    --purple-soft: rgba(139,92,246,0.24);--purple-ink: #c4b5fd;
+    --yellow-soft: rgba(234,179,8,0.2);  --yellow-ink: #fde047;
+    --rose-soft: rgba(244,63,94,0.2);    --rose-ink: #fda4af;
+    --teal-soft: rgba(20,184,166,0.2);   --teal-ink: #5eead4;
+  }
+  html, body {
+    margin: 0; padding: 0; width: 100%; max-width: 100%; min-height: 100vh;
+    overflow-x: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text);
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.18s ease, color 0.18s ease;
+  }
+  button, input, select, textarea { font-family: inherit; color: inherit; }
+  button { cursor: pointer; border: none; background: transparent; padding: 0; }
+  input, select, textarea { font-size: 16px; }
+  svg { display: block; flex-shrink: 0; }
+  .hidden { display: none !important; }
+  .truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Tactile 3D Cards & Buttons */
+  .card {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    border-bottom: 4px solid var(--lip);
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    padding: 10px 16px; min-height: 44px; border-radius: 14px;
+    font-size: 14px; font-weight: 800; white-space: nowrap;
+    border: 2px solid transparent; user-select: none;
+    transition: transform 0.07s ease, border-bottom-width 0.07s ease, filter 0.12s ease;
+  }
+  .btn:hover:not(:disabled) { filter: brightness(1.04); }
+  .btn:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px !important; }
+  .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .btn-sm { padding: 7px 12px; min-height: 36px; font-size: 13px; border-radius: 11px; }
+  .btn-lg { min-height: 50px; font-size: 15px; border-radius: 16px; padding: 11px 20px; }
+  .btn-green { background: var(--green); color: #fff; border-bottom: 4px solid var(--green-lip); }
+  .btn-sky { background: var(--sky); color: #fff; border-bottom: 4px solid var(--sky-lip); }
+  .btn-orange { background: var(--orange); color: #fff; border-bottom: 4px solid var(--orange-lip); }
+  .btn-ai { background: linear-gradient(135deg, #6366f1, #8b5cf6 55%, #10b981); color: #fff; border-bottom: 4px solid #4338ca; }
+  .btn-yellow { background: var(--yellow); color: #fff; border-bottom: 4px solid var(--yellow-lip); }
+  .btn-rose { background: var(--rose); color: #fff; border-bottom: 4px solid var(--rose-lip); }
+  .btn-teal { background: var(--teal); color: #fff; border-bottom: 4px solid var(--teal-lip); }
+  .btn-soft { background: var(--surface); color: var(--text); border: 2px solid var(--border); border-bottom: 4px solid var(--lip); }
+  .btn-green-soft { background: var(--green-soft); color: var(--green-ink); border: 2px solid rgba(22,163,74,0.3); border-bottom: 3px solid rgba(21,128,61,0.35); }
+  .btn-violet-soft { background: var(--violet-soft); color: var(--violet-ink); border: 2px solid rgba(99,102,241,0.3); border-bottom: 3px solid rgba(67,56,202,0.35); }
+  .btn-rose-soft { background: var(--rose-soft); color: var(--rose-ink); border: 2px solid rgba(244,63,94,0.28); border-bottom: 3px solid rgba(190,18,60,0.28); }
+
+  .input {
+    width: 100%; padding: 10px 13px; border-radius: 13px;
+    background: var(--surface-2); border: 2px solid var(--border);
+    font-size: 16px; font-weight: 600; outline: none;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .input:focus { border-color: var(--green); background: var(--surface); }
+  .input-lg { min-height: 48px; padding: 11px 14px; border-radius: 14px; }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; white-space: nowrap; flex-shrink: 0;
+  }
+  .pill-orange { background: var(--orange-soft); color: var(--orange-ink); border: 2px solid rgba(249,115,22,0.25); }
+  .pill-sky { background: var(--sky-soft); color: var(--sky-ink); border: 2px solid rgba(14,165,233,0.25); }
+  .pill-green { background: var(--green-soft); color: var(--green-ink); }
+  .pill-violet { background: var(--violet-soft); color: var(--violet-ink); }
+  .pill-rose { background: var(--rose-soft); color: var(--rose-ink); }
+
+  /* Official Decks Minimal Styles */
+  .badge-official {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 9px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 800; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+    color: var(--green-ink); background: var(--green-soft);
+    border: 1.5px solid rgba(22,163,74,0.45);
+  }
+  .official-card-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 640px) { .official-card-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .official-card-grid { grid-template-columns: repeat(3, 1fr); } }
+  .official-item {
+    background: var(--surface-2); border: 2px solid var(--border);
+    border-radius: 15px; padding: 12px;
+    display: flex; flex-direction: column; gap: 8px; min-width: 0;
+  }
+  .com-card-official { border-color: var(--green); border-bottom-color: var(--green-lip); }
+
+  /* App Shell */
+  .shell { display: flex; min-height: 100vh; width: 100%; }
+  .sidebar {
+    display: none; width: 248px; flex-shrink: 0;
+    background: var(--surface); border-right: 2px solid var(--border);
+    position: sticky; top: 0; height: 100vh;
+    flex-direction: column; padding: 16px 12px; gap: 10px;
+  }
+  @media (min-width: 900px) { .sidebar { display: flex; } }
+  .brand { display: inline-flex; align-items: center; gap: 9px; font-size: 21px; font-weight: 900; color: var(--green); padding: 4px 6px; letter-spacing: -0.02em; }
+  .sb-nav { flex: 1; display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+  .sb-tab {
+    display: flex; align-items: center; gap: 11px; padding: 12px 13px; border-radius: 14px;
+    font-size: 14.5px; font-weight: 800; color: var(--muted); border: 2px solid transparent; width: 100%; text-align: left;
+  }
+  .sb-tab:hover { background: var(--surface-2); color: var(--text); }
+  .sb-tab.active[data-page="study"] { background: var(--violet-soft); color: var(--violet-ink); border-color: rgba(99,102,241,0.38); }
+  .sb-tab.active[data-page="mysets"] { background: var(--green-soft); color: var(--green-ink); border-color: rgba(22,163,74,0.38); }
+  .sb-tab.active[data-page="arena"] { background: var(--rose-soft); color: var(--rose-ink); border-color: rgba(244,63,94,0.38); }
+  .sb-tab.active[data-page="rank"] { background: var(--yellow-soft); color: var(--yellow-ink); border-color: rgba(234,179,8,0.45); }
+  .sb-tab.active[data-page="community"] { background: var(--sky-soft); color: var(--sky-ink); border-color: rgba(14,165,233,0.38); }
+
+  .sb-profile {
+    background: var(--surface-2); border: 2px solid var(--border); border-radius: 16px; padding: 10px;
+    display: flex; align-items: center; gap: 10px; text-align: left; width: 100%;
+  }
+  .avatar {
+    width: 38px; height: 38px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--green), var(--sky)); color: #fff;
+    font-weight: 900; font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden;
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+  .main-col { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .topbar {
+    position: sticky; top: 0; z-index: 30; height: 58px; padding: 0 10px;
+    background: var(--surface); border-bottom: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  }
+  @media (min-width: 900px) { .topbar { padding: 0 24px; height: 64px; } }
+  .topbar-l, .topbar-r { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .page-heading { display: none; font-size: 18.5px; font-weight: 900; margin: 0; }
+  .mobile-brand { display: inline-flex; }
+  .desktop-only { display: none; }
+  @media (min-width: 900px) { .page-heading { display: block; } .mobile-brand { display: none; } .desktop-only { display: inline-flex; } }
+
+  .icon-btn {
+    width: 38px; height: 38px; border-radius: 12px; border: 2px solid var(--border);
+    border-bottom: 3px solid var(--lip);
+    background: var(--surface); color: var(--text);
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .icon-btn:active { transform: translateY(2px); border-bottom-width: 2px; }
+  .icon-btn.sfx-on { background: var(--green-soft); border-color: rgba(22,163,74,0.4); border-bottom-color: rgba(21,128,61,0.5); color: var(--green-ink); }
+  .icon-btn.sfx-off { background: var(--surface-2); color: var(--muted); }
+
+  .accent-pill { display: inline-flex; background: var(--surface-2); border: 2px solid var(--border); border-radius: 11px; padding: 2px; flex-shrink: 0; }
+  .accent-btn { padding: 4px 7px; border-radius: 8px; font-size: 11px; font-weight: 900; color: var(--muted); }
+  .accent-btn.active { background: var(--surface); color: var(--sky-ink); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+
+  /* Mobile Fixed 5-Tab Bottom Nav */
+  .bottom-nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    background: var(--surface); border-top: 2px solid var(--border);
+    display: grid; grid-template-columns: repeat(5, 20%);
+    padding: 6px 2px calc(6px + env(safe-area-inset-bottom));
+    box-shadow: 0 -4px 16px rgba(15,23,42,0.06);
+  }
+  @media (min-width: 900px) { .bottom-nav { display: none; } }
+  .bnav-btn {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    padding: 6px 1px; border-radius: 11px; font-size: 10px; font-weight: 800; color: var(--muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+  }
+  .bnav-btn.active[data-page="study"] { color: var(--violet-ink); background: var(--violet-soft); }
+  .bnav-btn.active[data-page="mysets"] { color: var(--green-ink); background: var(--green-soft); }
+  .bnav-btn.active[data-page="arena"] { color: var(--rose-ink); background: var(--rose-soft); }
+  .bnav-btn.active[data-page="rank"] { color: var(--yellow-ink); background: var(--yellow-soft); }
+  .bnav-btn.active[data-page="community"] { color: var(--sky-ink); background: var(--sky-soft); }
+
+  .workspace {
+    flex: 1; width: 100%; max-width: 1140px; margin: 0 auto;
+    padding: 14px 12px calc(92px + env(safe-area-inset-bottom));
+  }
+  @media (min-width: 900px) { .workspace { padding: 22px 24px 48px; } }
+  .stack { display: flex; flex-direction: column; gap: 14px; }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px; }
+
+  /* Progress Bar */
+  .bar-track { width: 100%; height: 9px; border-radius: 999px; background: var(--surface-2); overflow: hidden; border: 1px solid var(--border); }
+  .bar-fill { height: 100%; border-radius: 999px; background: var(--green); transition: width 0.25s ease; }
+
+  /* SRS Banner */
+  .srs-banner {
+    border-radius: 20px; padding: 16px 18px;
+    background: linear-gradient(105deg, #6366f1, #8b5cf6 52%, #ec4899);
+    color: #fff; border-bottom: 5px solid #4338ca;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+
+  /* 4-Filter Grid on Study Page */
+  .filter-grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (min-width: 900px) { .filter-grid-4 { grid-template-columns: repeat(4, 1fr); } }
+  .filter-box { position: relative; background: var(--surface); border: 2px solid var(--border); border-bottom: 4px solid var(--lip); border-radius: 15px; padding: 7px 12px; }
+  .filter-lbl { display: block; font-size: 10px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+  .filter-sel { width: 100%; appearance: none; -webkit-appearance: none; background: transparent; border: none; outline: none; font-size: 16px; font-weight: 800; padding: 2px 22px 1px 0; cursor: pointer; }
+  .filter-chev { position: absolute; right: 10px; bottom: 12px; color: var(--muted); pointer-events: none; }
+
+  /* 6 Gradient Study Mode Cards */
+  .modes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (min-width: 640px) { .modes-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1024px) { .modes-grid { grid-template-columns: repeat(6, 1fr); } }
+  .mode-card {
+    position: relative; border-radius: 20px; padding: 16px 10px; color: #fff; text-align: center; min-height: 162px;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    transition: transform 0.08s ease, filter 0.12s ease;
+  }
+  .mode-card:hover { filter: brightness(1.04); }
+  .mode-card:active { transform: translateY(3px); }
+  .mode-ic { width: 46px; height: 46px; border-radius: 14px; background: rgba(255,255,255,0.22); display: flex; align-items: center; justify-content: center; }
+  .mode-title { font-size: 14px; font-weight: 900; margin-top: 8px; }
+  .mode-desc { font-size: 11px; opacity: 0.94; margin-top: 2px; line-height: 1.25; }
+  .mode-xp { margin-top: 8px; padding: 3px 10px; border-radius: 999px; background: rgba(0,0,0,0.2); font-size: 11px; font-weight: 900; }
+  .hot-tag { position: absolute; top: -8px; right: 8px; background: #e11d48; color: #fff; border: 2px solid var(--surface); padding: 2px 8px; border-radius: 999px; font-size: 9px; font-weight: 900; }
+  .m-fc { background: linear-gradient(180deg, #6366f1, #4f46e5); border-bottom: 5px solid #3730a3; }
+  .m-qz { background: linear-gradient(180deg, #fb923c, #f97316); border-bottom: 5px solid #c2410c; }
+  .m-mt { background: linear-gradient(180deg, #38bdf8, #0ea5e9); border-bottom: 5px solid #0369a1; }
+  .m-tp { background: linear-gradient(180deg, #4ade80, #16a34a); border-bottom: 5px solid #15803d; }
+  .m-ls { background: linear-gradient(180deg, #2dd4bf, #0d9488); border-bottom: 5px solid #0f766e; }
+  .m-sp { background: linear-gradient(180deg, #ec4899, #db2777); border-bottom: 5px solid #9d174d; }
+
+  /* Breadcrumb */
+  .breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 800; color: var(--muted); }
+  .bc-link { color: var(--green-ink); font-weight: 800; cursor: pointer; }
+  .bc-link:hover { text-decoration: underline; }
+
+  /* Folder & Deck Grids */
+  .folders-grid, .decks-grid, .com-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 640px) { .folders-grid, .decks-grid, .com-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .folders-grid, .decks-grid, .com-grid { grid-template-columns: repeat(3, 1fr); } }
+  .folder-card, .deck-card {
+    background: var(--surface); border: 2px solid var(--border); border-bottom: 4px solid var(--lip);
+    border-radius: 20px; padding: 16px; cursor: pointer; display: flex; flex-direction: column; gap: 11px;
+    transition: border-color 0.12s, transform 0.08s;
+  }
+  .folder-card:hover, .deck-card:hover { border-color: var(--green); }
+  .folder-card:active, .deck-card:active { transform: translateY(2px); }
+  .deck-num { width: 32px; height: 32px; border-radius: 10px; background: var(--green-soft); color: var(--green-ink); font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+  /* Quick Add Strip (Tier 3) */
+  .quick-strip {
+    display: grid; grid-template-columns: 1fr; gap: 8px;
+    background: var(--surface); border: 2px solid var(--border); border-bottom: 4px solid var(--lip);
+    border-radius: 18px; padding: 12px;
+  }
+  @media (min-width: 768px) { .quick-strip { grid-template-columns: 1.2fr 1.2fr auto auto; align-items: center; } }
+
+  /* Word List (Desktop Table + Mobile Cards) */
+  .table-wrap { width: 100%; overflow-x: auto; border: 2px solid var(--border); border-radius: 18px; background: var(--surface); }
+  table.wtable { width: 100%; min-width: 820px; border-collapse: collapse; font-size: 14px; }
+  table.wtable th { padding: 11px 8px; text-align: left; font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; background: var(--surface-2); border-bottom: 2px solid var(--border); }
+  table.wtable td { padding: 6px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  .cell-in { width: 100%; min-height: 44px; padding: 8px 10px; border-radius: 10px; border: 2px solid transparent; background: transparent; font-size: 16px; font-weight: 600; outline: none; }
+  .cell-in:hover { border-color: var(--border); }
+  .cell-in:focus { border-color: var(--green); background: var(--surface); }
+
+  .desktop-table-only { display: none; }
+  .mobile-cards-only { display: flex; flex-direction: column; gap: 10px; }
+  @media (min-width: 768px) { .desktop-table-only { display: block; } .mobile-cards-only { display: none; } }
+
+  /* Study Session UI */
+  .session-box { max-width: 680px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  .perspective { perspective: 1000px; }
+  .fc-wrap { width: 100%; height: 270px; cursor: pointer; user-select: none; }
+  .fc-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.42s cubic-bezier(0.4,0.2,0.2,1); }
+  .fc-inner.flipped { transform: rotateY(180deg); }
+  .fc-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .fc-front { background: linear-gradient(145deg, #4f46e5, #6366f1); color: #fff; border-bottom: 6px solid #3730a3; }
+  .fc-back { background: var(--surface); border: 3px solid #6366f1; border-bottom: 6px solid #4338ca; transform: rotateY(180deg); }
+  .quiz-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 640px) { .quiz-grid { grid-template-columns: repeat(2, 1fr); } }
+  .quiz-opt { padding: 14px; border-radius: 15px; background: var(--surface); border: 2px solid var(--border); border-bottom: 4px solid var(--lip); text-align: left; font-weight: 800; font-size: 14.5px; }
+  .quiz-opt.ok { border-color: var(--green); background: var(--green-soft); color: var(--green-ink); }
+  .quiz-opt.err { border-color: var(--rose); background: var(--rose-soft); color: var(--rose-ink); }
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .match-tile { width: 100%; padding: 12px 8px; border-radius: 13px; background: var(--surface); border: 2px solid var(--border); border-bottom: 4px solid var(--lip); font-weight: 800; font-size: 13.5px; margin-bottom: 8px; }
+  .match-tile.sel { border-color: var(--sky); background: var(--sky-soft); color: var(--sky-ink); }
+  .match-tile.done { opacity: 0.22; pointer-events: none; border-color: var(--green); }
+  .match-tile.err { border-color: var(--rose); background: var(--rose-soft); }
+
+  /* Arena & Rank Banners */
+  .arena-hero { border-radius: 22px; padding: 20px; background: linear-gradient(120deg, #f43f5e, #f97316 58%, #eab308); color: #fff; border-bottom: 5px solid #be123c; }
+  .league-card { border-radius: 22px; padding: 20px; background: linear-gradient(125deg, #0ea5e9, #6366f1 58%, #8b5cf6); color: #fff; border-bottom: 5px solid #4338ca; }
+  .vs-hud { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; background: var(--surface); border: 2px solid var(--border); border-radius: 18px; padding: 12px; }
+  .hp-bar { width: 100%; height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin-top: 4px; }
+  .podium { display: grid; grid-template-columns: 1fr 1.12fr 1fr; align-items: end; gap: 10px; }
+  .pod-col { border-radius: 18px 18px 14px 14px; padding: 14px 8px; text-align: center; background: var(--surface); border: 2px solid var(--border); border-bottom: 4px solid var(--lip); }
+  .pod-1 { border-color: #eab308; background: linear-gradient(180deg, var(--yellow-soft), var(--surface)); min-height: 152px; }
+  .pod-2 { border-color: #94a3b8; min-height: 128px; }
+  .pod-3 { border-color: #d97706; min-height: 118px; }
+  .rank-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 14px; background: var(--surface); border: 2px solid var(--border); font-size: 14px; font-weight: 800; gap: 10px; }
+  .rank-row.me { border-color: var(--green); background: var(--green-soft); }
+
+  /* Modals */
+  .modal-bg { position: fixed; inset: 0; z-index: 60; background: rgba(15,23,42,0.62); backdrop-filter: blur(2px); display: flex; align-items: center; justify-content: center; padding: 10px; }
+  .modal { background: var(--surface); border: 2px solid var(--border); border-radius: 24px; padding: 20px; width: 100%; max-width: 520px; max-height: 92dvh; overflow-y: auto; box-shadow: 0 22px 48px rgba(0,0,0,0.3); display: flex; flex-direction: column; gap: 14px; }
+  .modal-md { max-width: 680px; }
+  .modal-ai { max-width: 800px; }
+  .modal-xl { max-width: 1100px; }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .modal-title { font-size: 18px; font-weight: 900; margin: 0; display: flex; align-items: center; gap: 8px; }
+  .icon-picker { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .ip-btn { width: 100%; height: 46px; border-radius: 13px; border: 2px solid var(--border); background: var(--surface-2); display: flex; align-items: center; justify-content: center; color: var(--text); }
+  .ip-btn.active { border-color: var(--green); background: var(--green-soft); color: var(--green-ink); }
+  .dropzone { border: 2.5px dashed var(--green); border-radius: 20px; background: var(--green-soft); padding: 24px 16px; text-align: center; cursor: pointer; display: block; }
+  .empty-box { background: var(--surface); border: 2px dashed var(--lip); border-radius: 22px; padding: 34px 18px; text-align: center; }
+  .dropdown-wrap { position: relative; display: inline-block; }
+  .dropdown-menu { position: absolute; left: 0; top: calc(100% + 6px); z-index: 30; background: var(--surface); border: 2px solid var(--border); border-radius: 14px; box-shadow: 0 12px 28px rgba(0,0,0,0.16); padding: 6px; min-width: 230px; display: flex; flex-direction: column; gap: 4px; }
+  .dd-item { width: 100%; text-align: left; padding: 10px 12px; border-radius: 10px; font-size: 13.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .dd-item:hover { background: var(--surface-2); }
+
+  /* Toast & Confetti */
+  .toast-host { position: fixed; bottom: calc(82px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); z-index: 80; display: flex; flex-direction: column; gap: 8px; width: calc(100% - 24px); max-width: 420px; pointer-events: none; }
+  @media (min-width: 900px) { .toast-host { bottom: 20px; } }
+  .toast { pointer-events: auto; padding: 12px 15px; border-radius: 14px; background: #0f172a; color: #fff; font-size: 13.5px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 12px 28px rgba(0,0,0,0.24); }
+  .toast.ok { background: #15803d; }
+  .toast.err { background: #be123c; }
+  .undo-btn { background: rgba(255,255,255,0.25); color: #fff; padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 900; flex-shrink: 0; }
+
+  @keyframes shake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-6px)} 40%,80%{transform:translateX(6px)} }
+  .shake { animation: shake 0.3s ease-in-out; }
+  @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+  .spin { animation: spin 0.9s linear infinite; display: inline-block; }
+  .confetti-layer { position: fixed; inset: 0; z-index: 90; pointer-events: none; overflow: hidden; }
+  .confetti-p { position: absolute; top: -14px; width: 9px; height: 14px; border-radius: 3px; animation: cFall linear forwards; }
+  @keyframes cFall { 0%{transform:translateY(0) rotate(0deg);opacity:1} 100%{transform:translateY(104vh) rotate(720deg);opacity:0} }
+</style>
+</head>
+<body>
+
+<div id="confettiLayer" class="confetti-layer hidden"></div>
+
+<div class="shell">
+  <!-- Desktop Left Sidebar (5 Tabs) -->
+  <aside class="sidebar">
+    <button class="brand" data-action="nav" data-page="study">
+      <span id="logoDesktop"></span><span>LuyệnTừ</span>
+    </button>
+    <nav class="sb-nav">
+      <button class="sb-tab active" data-action="nav" data-page="study"><span data-ic="grad"></span><span>Học từ của tôi</span></button>
+      <button class="sb-tab" data-action="nav" data-page="mysets"><span data-ic="folder"></span><span>Bộ từ của tôi</span></button>
+      <button class="sb-tab" data-action="nav" data-page="arena"><span data-ic="swords"></span><span>Thi đấu</span></button>
+      <button class="sb-tab" data-action="nav" data-page="rank"><span data-ic="trophy"></span><span>Xếp hạng</span></button>
+      <button class="sb-tab" data-action="nav" data-page="community"><span data-ic="globe"></span><span>Cộng đồng</span></button>
+    </nav>
+    <button class="sb-profile" data-action="open-account">
+      <div class="avatar" id="sbAvatar">K</div>
+      <div style="min-width:0;flex:1;">
+        <div id="sbName" class="truncate" style="font-size:13.5px;font-weight:900;">Chưa đăng nhập</div>
+        <div id="sbSync" class="truncate" style="font-size:11.5px;font-weight:700;color:var(--muted);">Chế độ cục bộ</div>
+      </div>
+      <span data-ic="settings"></span>
+    </button>
+    <button class="sb-tab" data-action="toggle-theme"><span id="sbThemeIc"></span><span id="sbThemeLbl">Chế độ Tối</span></button>
+  </aside>
+
+  <!-- Main Column -->
+  <div class="main-col">
+    <header class="topbar">
+      <div class="topbar-l">
+        <button class="brand mobile-brand" data-action="nav" data-page="study" style="font-size:17px;padding:0;">
+          <span id="logoMobile"></span><span>LuyệnTừ</span>
+        </button>
+        <h1 id="pageTitle" class="page-heading">Học từ của tôi</h1>
+      </div>
+      <div class="topbar-r">
+        <div class="accent-pill">
+          <button class="accent-btn active" data-action="set-accent" data-accent="US">US</button>
+          <button class="accent-btn" data-action="set-accent" data-accent="UK">UK</button>
+        </div>
+        <button class="icon-btn sfx-on" id="hdrSfx" data-action="toggle-sfx" title="Bật/Tắt âm thanh (Phím M)" aria-label="Âm thanh"></button>
+        <span class="pill pill-orange" title="Chuỗi ngày học">🔥 <span id="hdrStreak">0</span></span>
+        <span class="pill pill-sky desktop-only" title="Điểm XP">★ <span id="hdrXp">0</span></span>
+        <button class="icon-btn" data-action="open-account" title="Tài khoản & Cài đặt" aria-label="Tài khoản"><span data-ic="user"></span></button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- ==================== TAB 1: HỌC TỪ CỦA TÔI (DEFAULT) ==================== -->
+      <section id="pageStudy" class="stack">
+        <div id="studyHub" class="stack">
+          <!-- 4-Filter Control Box -->
+          <div class="filter-grid-4">
+            <div class="filter-box">
+              <span class="filter-lbl">Bộ từ vựng</span>
+              <select id="stDeck" class="filter-sel"></select>
+              <span class="filter-chev" data-ic="chev"></span>
+            </div>
+            <div class="filter-box">
+              <span class="filter-lbl">Bộ lọc</span>
+              <select id="stFilter" class="filter-sel">
+                <option value="unmastered" selected>Chưa thuộc</option>
+                <option value="all">Tất cả</option>
+                <option value="mastered">Đã thuộc</option>
+                <option value="learning">Đang ôn</option>
+                <option value="srs">Cần ôn (SRS)</option>
+              </select>
+              <span class="filter-chev" data-ic="chev"></span>
+            </div>
+            <div class="filter-box">
+              <span class="filter-lbl">Thứ tự</span>
+              <select id="stOrder" class="filter-sel">
+                <option value="random" selected>Ngẫu nhiên</option>
+                <option value="newest">Mới nhất</option>
+                <option value="oldest">Cũ nhất</option>
+                <option value="az">A → Z</option>
+              </select>
+              <span class="filter-chev" data-ic="chev"></span>
+            </div>
+            <div class="filter-box">
+              <span class="filter-lbl">Số lượng</span>
+              <select id="stLimit" class="filter-sel">
+                <option value="10">10 từ</option>
+                <option value="20" selected>20 từ</option>
+                <option value="30">30 từ</option>
+                <option value="50">50 từ</option>
+                <option value="all">Tất cả</option>
+              </select>
+              <span class="filter-chev" data-ic="chev"></span>
+            </div>
+          </div>
+
+          <!-- Status Row -->
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong style="font-size:16px;">Chọn dạng bài:</strong>
+              <span id="stReadyBadge" class="pill pill-green">0 TỪ SẴN SÀNG</span>
+            </div>
+            <button id="stHintEmpty" class="hidden" style="font-size:13px;font-weight:800;color:var(--green-ink);text-decoration:underline;" data-action="nav" data-page="mysets">Chưa có từ? Thêm tại Bộ từ của tôi →</button>
+          </div>
+
+          <!-- 6 Vibrant 3D Gradient Study Mode Cards -->
+          <div class="modes-grid">
+            <button class="mode-card m-fc" data-action="launch-study" data-mode="flashcard"><span class="mode-ic" data-ic="layers" data-size="24"></span><div><div class="mode-title">Flashcard</div><div class="mode-desc">Lật thẻ 3D học từ</div></div><span class="mode-xp">+5 XP</span></button>
+            <button class="mode-card m-qz" data-action="launch-study" data-mode="quiz"><span class="mode-ic" data-ic="check" data-size="24"></span><div><div class="mode-title">Trắc nghiệm</div><div class="mode-desc">3 kiểu hỏi đáp án</div></div><span class="mode-xp">+10 XP</span></button>
+            <button class="mode-card m-mt" data-action="launch-study" data-mode="match"><span class="mode-ic" data-ic="grid" data-size="24"></span><div><div class="mode-title">Nối từ với nghĩa</div><div class="mode-desc">5 tim &amp; đếm ngược</div></div><span class="mode-xp">+10 XP</span></button>
+            <button class="mode-card m-tp" data-action="launch-study" data-mode="typing"><span class="mode-ic" style="font-family:Georgia,serif;font-size:24px;font-weight:900;">T</span><div><div class="mode-title">Gõ từ vựng</div><div class="mode-desc">Soi lỗi &amp; EN↔VN</div></div><span class="mode-xp">+10 XP</span></button>
+            <button class="mode-card m-ls" data-action="launch-study" data-mode="listening"><span class="mode-ic" data-ic="headphones" data-size="24"></span><div><div class="mode-title">Nghe viết</div><div class="mode-desc">Tốc độ 0.75–1.25x</div></div><span class="mode-xp">+15 XP</span></button>
+            <button class="mode-card m-sp" data-action="launch-study" data-mode="special"><span class="hot-tag">HOT</span><span class="mode-ic" data-ic="star" data-size="24"></span><div><div class="mode-title">Đặc biệt</div><div class="mode-desc">Hỗn hợp, AI, Micro</div></div><span class="mode-xp">+20 XP</span></button>
+          </div>
+
+          <!-- SRS Banner -->
+          <div class="srs-banner">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong style="font-size:16px;">Ôn tập ngắt quãng (SRS)</strong>
+                <span id="srsDueBadge" style="background:rgba(255,255,255,0.24);padding:2px 9px;border-radius:999px;font-size:11px;font-weight:900;">0 đến hạn</span>
+              </div>
+              <div style="font-size:12.5px;opacity:0.93;margin-top:3px;">Thuật toán SM-2 tự nhắc lại các từ sắp quên đúng thời điểm.</div>
+            </div>
+            <button class="btn btn-sm" style="background:#fff;color:#4338ca;border-bottom:3px solid rgba(0,0,0,0.16);" data-action="start-srs">▷ Bắt đầu ôn tập</button>
+          </div>
+
+          <!-- Official Decks Quick Start (Hidden when none exist) -->
+          <div id="officialQuickBox" class="card stack hidden" style="padding:16px;gap:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <strong style="font-size:15.5px;">★ Bộ từ có sẵn — Học ngay</strong>
+              <button style="font-size:13px;font-weight:800;color:var(--green-ink);text-decoration:underline;" data-action="nav" data-page="community">Xem tất cả →</button>
+            </div>
+            <div id="officialQuickGrid" class="official-card-grid"></div>
+          </div>
+
+          <!-- Practice History Card -->
+          <div class="card stack" style="padding:16px;gap:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <strong style="font-size:15.5px;">Lịch sử luyện tập</strong>
+              <span class="pill pill-sky" id="histCount">0 phiên</span>
+            </div>
+            <div id="histList" class="stack" style="gap:8px;"></div>
+          </div>
+        </div>
+
+        <!-- Active Study Session Screen -->
+        <div id="studySession" class="hidden session-box">
+          <div class="card" style="padding:12px 14px;">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                <span id="sessBadge" class="pill pill-green">Flashcard</span>
+                <span id="sessCounter" style="font-size:13.5px;font-weight:900;">1/1</span>
+                <span id="sessXp" class="pill pill-sky">+0 XP</span>
+                <span id="sessCombo" class="pill pill-orange hidden">🔥 x2</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <div id="sessExtra" style="display:flex;gap:4px;"></div>
+                <button class="btn btn-soft btn-sm" data-action="exit-session">Thoát</button>
+              </div>
+            </div>
+            <div class="bar-track"><div id="sessBar" class="bar-fill" style="width:0%;"></div></div>
+          </div>
+          <div id="sessStage"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: BỘ TỪ CỦA TÔI (3-TIER HIERARCHY) ==================== -->
+      <section id="pageMysets" class="hidden stack">
+        <!-- TIER 1: FOLDERS -->
+        <div id="tierFolders" class="stack">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+            <div class="breadcrumb"><span>Thư mục</span></div>
+            <button class="btn btn-green" data-action="open-folder-modal">+ Tạo thư mục</button>
+          </div>
+          <div id="foldersEmpty" class="empty-box hidden">
+            <div style="font-size:44px;margin-bottom:8px;">📁</div>
+            <h2 style="margin:0;font-size:20px;font-weight:900;">Chưa có thư mục nào</h2>
+            <p style="margin:6px 0 18px;font-size:14px;color:var(--muted);">Tạo thư mục đầu tiên để sắp xếp các bộ từ vựng của bạn gọn gàng.</p>
+            <button class="btn btn-green btn-lg" data-action="open-folder-modal">+ Tạo thư mục đầu tiên</button>
+          </div>
+          <div id="foldersGrid" class="folders-grid"></div>
+        </div>
+
+        <!-- TIER 2: DECKS INSIDE FOLDER -->
+        <div id="tierDecks" class="hidden stack">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+            <div class="breadcrumb">
+              <button class="bc-link" data-action="back-to-folders">Thư mục</button>
+              <span>/</span>
+              <span id="fdCrumb" style="color:var(--text);"></span>
+            </div>
+            <div class="toolbar">
+              <button class="btn btn-soft btn-sm" data-action="edit-active-folder">Sửa thư mục</button>
+              <button class="btn btn-rose-soft btn-sm" data-action="del-active-folder">Xóa</button>
+              <button class="btn btn-green" data-action="open-deck-modal">+ Tạo bộ từ</button>
+            </div>
+          </div>
+          <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span id="fdIcon" style="width:46px;height:46px;border-radius:14px;background:var(--green-soft);color:var(--green-ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;"></span>
+              <div style="min-width:0;flex:1;">
+                <h2 id="fdName" class="truncate" style="margin:0;font-size:19px;font-weight:900;">Thư mục</h2>
+                <div id="fdDesc" style="font-size:13px;color:var(--muted);margin-top:2px;"></div>
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <span class="pill pill-sky" id="fdBadgeDecks">0 bộ từ</span>
+              <span class="pill pill-green" id="fdBadgeWords">0 từ vựng</span>
+              <span class="pill pill-orange" id="fdBadgePct">0% hoàn thành</span>
+            </div>
+            <div class="bar-track"><div id="fdProgBar" class="bar-fill" style="width:0%;"></div></div>
+          </div>
+          <div id="decksEmpty" class="empty-box hidden">
+            <div style="font-size:38px;margin-bottom:6px;">📚</div>
+            <h3 style="margin:0;font-size:18px;font-weight:900;">Thư mục này chưa có bộ từ nào</h3>
+            <p style="margin:6px 0 0;font-size:13.5px;color:var(--muted);">Bấm <strong>+ Tạo bộ từ</strong> ở trên để bắt đầu.</p>
+          </div>
+          <div id="decksGrid" class="decks-grid"></div>
+        </div>
+
+        <!-- TIER 3: DECK DETAIL -->
+        <div id="tierDeckDetail" class="hidden stack">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+            <div class="breadcrumb">
+              <button class="bc-link" data-action="back-to-folders">Thư mục</button>
+              <span>/</span>
+              <button class="bc-link" id="ddCrumbFolder" data-action="back-to-decks"></button>
+              <span>/</span>
+              <span id="ddCrumbDeck" style="color:var(--text);"></span>
+            </div>
+            <div class="toolbar">
+              <button class="btn btn-soft btn-sm" data-action="edit-active-deck">Sửa bộ từ</button>
+              <button class="btn btn-rose-soft btn-sm" data-action="del-active-deck">Xóa</button>
+            </div>
+          </div>
+
+          <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+              <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+                <span id="ddIcon" style="width:44px;height:44px;border-radius:14px;background:var(--green-soft);color:var(--green-ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;"></span>
+                <div style="min-width:0;">
+                  <h2 id="ddTitle" class="truncate" style="margin:0;font-size:19px;font-weight:900;">Bộ từ</h2>
+                  <div id="ddMeta" style="font-size:13px;font-weight:700;color:var(--muted);">0 từ vựng · 0% đã thuộc</div>
+                </div>
+              </div>
+              <button class="btn btn-green btn-sm" data-action="study-this-deck">▷ Học bộ này</button>
+            </div>
+            <div class="bar-track"><div id="ddBar" class="bar-fill" style="width:0%;"></div></div>
+            <div class="toolbar" style="gap:6px;">
+              <button class="btn btn-soft btn-sm" data-action="dd-launch" data-mode="flashcard">Flashcard</button>
+              <button class="btn btn-soft btn-sm" data-action="dd-launch" data-mode="quiz">Trắc nghiệm</button>
+              <button class="btn btn-soft btn-sm" data-action="dd-launch" data-mode="match">Nối từ</button>
+              <button class="btn btn-soft btn-sm" data-action="dd-launch" data-mode="typing">Gõ từ</button>
+              <button class="btn btn-soft btn-sm" data-action="dd-launch" data-mode="listening">Nghe viết</button>
+              <button class="btn btn-soft btn-sm" data-action="dd-launch" data-mode="special">Đặc biệt</button>
+            </div>
+          </div>
+
+          <!-- EXACTLY 2 LARGE WORD CREATION BUTTONS -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <button class="btn btn-green btn-lg" data-action="open-import-modal">+ Nhập từ vựng</button>
+            <button class="btn btn-ai btn-lg" data-action="open-ai-modal">⚡ Tạo từ với AI</button>
+          </div>
+
+          <!-- Sleek 1-Line Inline Quick-Add Strip with AI Assist -->
+          <form id="quickAddForm" class="quick-strip">
+            <input id="qaTerm" class="input" type="text" autocomplete="off" placeholder="Từ vựng tiếng Anh *">
+            <input id="qaMeaning" class="input" type="text" autocomplete="off" placeholder="Nghĩa tiếng Việt (để trống AI tự điền)">
+            <button type="button" class="btn btn-violet-soft" id="qaAiBtn" data-action="qa-ai-fill">✨ AI tự điền</button>
+            <button type="submit" class="btn btn-green">+ Thêm</button>
+          </form>
+
+          <!-- Search + Mastery Filter Pills -->
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+            <input id="ddSearch" class="input" type="text" placeholder="Tìm kiếm trong bộ từ..." style="flex:1;min-width:180px;">
+            <div class="toolbar" style="gap:6px;">
+              <button class="btn btn-sm btn-green dd-fpill" data-action="set-dd-filter" data-f="all">Tất cả</button>
+              <button class="btn btn-sm btn-soft dd-fpill" data-action="set-dd-filter" data-f="unmastered">Chưa thuộc</button>
+              <button class="btn btn-sm btn-soft dd-fpill" data-action="set-dd-filter" data-f="mastered">Đã thuộc</button>
+            </div>
+          </div>
+
+          <!-- Desktop Word Table -->
+          <div class="table-wrap desktop-table-only">
+            <table class="wtable">
+              <thead>
+                <tr>
+                  <th style="width:200px;">TỪ VỰNG</th>
+                  <th style="width:170px;">NGHĨA</th>
+                  <th style="width:90px;">LOẠI TỪ</th>
+                  <th>VÍ DỤ / GHI CHÚ</th>
+                  <th style="width:130px;text-align:right;padding-right:10px;">TRẠNG THÁI</th>
+                </tr>
+              </thead>
+              <tbody id="ddTbody"></tbody>
+            </table>
+          </div>
+          <!-- Mobile Word Cards -->
+          <div id="ddCards" class="mobile-cards-only"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: THI ĐẤU (1v1 ONLINE) ==================== -->
+      <section id="pageArena" class="hidden stack">
+        <div class="arena-hero">
+          <h2 style="margin:0;font-size:21px;font-weight:900;">Thi đấu 1v1</h2>
+          <p style="margin:4px 0 0;font-size:13.5px;opacity:0.95;">So tài từ vựng trực tuyến cùng bạn bè theo thời gian thực.</p>
+        </div>
+
+        <div id="arenaNeedAuth" class="empty-box hidden">
+          <div style="width:58px;height:58px;border-radius:18px;background:var(--rose-soft);color:var(--rose-ink);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;"><span data-ic="swords" data-size="28"></span></div>
+          <h3 style="margin:0;font-size:19px;font-weight:900;">Đăng nhập để bắt đầu thi đấu</h3>
+          <p style="margin:6px 0 18px;font-size:14px;color:var(--muted);">Tạo phòng 1v1, gửi mã phòng cho bạn bè và cùng so tài từ vựng.</p>
+          <button class="btn btn-green btn-lg" data-action="open-account">Đăng nhập ngay</button>
+        </div>
+
+        <div id="arenaNoCloud" class="empty-box hidden">
+          <div style="font-size:38px;margin-bottom:8px;">☁️</div>
+          <h3 style="margin:0;font-size:18px;font-weight:900;">Chưa kết nối máy chủ trực tuyến</h3>
+          <p style="margin:6px 0 16px;font-size:14px;color:var(--muted);">Mở mục Cài đặt tài khoản để kích hoạt đồng bộ và tạo phòng thi đấu cùng bạn bè.</p>
+          <button class="btn btn-green" data-action="open-account">Mở Cài đặt</button>
+        </div>
+
+        <div id="arenaLobby" class="hidden stack">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;">
+            <div class="card stack" style="padding:18px;gap:10px;">
+              <strong style="font-size:16px;">Tạo phòng 1v1</strong>
+              <select id="rmDeck" class="input"></select>
+              <select id="rmCount" class="input"><option value="5">5 câu hỏi</option><option value="10" selected>10 câu hỏi</option><option value="15">15 câu hỏi</option></select>
+              <button class="btn btn-rose btn-lg" data-action="create-room">Tạo phòng &amp; Lấy mã</button>
+            </div>
+            <div class="card stack" style="padding:18px;gap:10px;">
+              <strong style="font-size:16px;">Tham gia phòng</strong>
+              <input id="joinCode" class="input input-lg" type="text" maxlength="6" placeholder="Nhập mã phòng 6 ký tự..." style="text-transform:uppercase;font-weight:900;letter-spacing:2px;text-align:center;">
+              <button class="btn btn-sky btn-lg" data-action="join-by-code">Vào phòng</button>
+            </div>
+          </div>
+          <div class="card stack" style="padding:18px;gap:10px;">
+            <strong style="font-size:16px;">Phòng đang chờ</strong>
+            <div id="liveRoomsList" class="stack" style="gap:8px;"></div>
+          </div>
+        </div>
+
+        <div id="arenaRoom" class="hidden session-box"></div>
+      </section>
+
+      <!-- ==================== TAB 4: XẾP HẠNG ==================== -->
+      <section id="pageRank" class="hidden stack">
+        <div class="league-card">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+            <div>
+              <div style="font-size:11px;font-weight:800;opacity:0.9;text-transform:uppercase;letter-spacing:0.04em;">BẢNG XẾP HẠNG TRỰC TUYẾN</div>
+              <h2 style="margin:2px 0 3px;font-size:23px;font-weight:900;">Bảng xếp hạng</h2>
+              <div style="font-size:13px;opacity:0.93;">Cùng bạn bè duy trì chuỗi học và tích lũy XP mỗi tuần.</div>
+            </div>
+            <button class="btn btn-sm" style="background:rgba(255,255,255,0.22);color:#fff;border-color:rgba(255,255,255,0.35);" data-action="refresh-rank">↻ Làm mới</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <button class="btn btn-sm btn-green rk-tab" data-action="set-rk" data-k="weekXp">XP Tuần này</button>
+          <button class="btn btn-sm btn-soft rk-tab" data-action="set-rk" data-k="xp">Tổng XP</button>
+          <button class="btn btn-sm btn-soft rk-tab" data-action="set-rk" data-k="wins">Thắng 1v1</button>
+          <button class="btn btn-sm btn-soft rk-tab" data-action="set-rk" data-k="streak">Chuỗi ngày 🔥</button>
+        </div>
+
+        <div id="rankContent" class="stack"></div>
+      </section>
+
+      <!-- ==================== TAB 5: CỘNG ĐỒNG ==================== -->
+      <section id="pageCommunity" class="hidden stack">
+        <div class="toolbar" style="justify-content:space-between;">
+          <input id="comSearch" class="input input-lg" type="text" placeholder="Tìm kiếm bộ từ cộng đồng..." style="flex:1;min-width:170px;">
+          <select id="comSort" class="input input-lg" style="width:auto;font-weight:800;">
+            <option value="newest">Mới nhất</option>
+            <option value="likes">Nhiều lượt thích</option>
+            <option value="saves">Nhiều lượt lưu</option>
+          </select>
+          <button class="btn btn-soft btn-lg" data-action="com-refresh" title="Làm mới danh sách" aria-label="Làm mới">↻</button>
+          <button class="btn btn-green btn-lg" data-action="open-pub-modal">+ Chia sẻ bộ từ</button>
+        </div>
+        <div id="comGrid" class="com-grid"></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Mobile Fixed 5-Tab Bottom Navigation -->
+<nav class="bottom-nav">
+  <button class="bnav-btn active" data-action="nav" data-page="study"><span data-ic="grad" data-size="20"></span><span>Học từ</span></button>
+  <button class="bnav-btn" data-action="nav" data-page="mysets"><span data-ic="folder" data-size="20"></span><span>Bộ từ</span></button>
+  <button class="bnav-btn" data-action="nav" data-page="arena"><span data-ic="swords" data-size="20"></span><span>Thi đấu</span></button>
+  <button class="bnav-btn" data-action="nav" data-page="rank"><span data-ic="trophy" data-size="20"></span><span>Hạng</span></button>
+  <button class="bnav-btn" data-action="nav" data-page="community"><span data-ic="globe" data-size="20"></span><span>Cộng đồng</span></button>
+</nav>
+
+<!-- ==================== MODAL: TẠO / SỬA THƯ MỤC ==================== -->
+<div id="modalFolder" class="modal-bg hidden">
+  <div class="modal">
+    <div class="modal-head"><h3 class="modal-title" id="mfTitle">+ Tạo thư mục mới</h3><button class="icon-btn" data-action="close-modal" data-modal="modalFolder">✕</button></div>
+    <input id="mfName" class="input input-lg" type="text" placeholder="Tên thư mục * (VD: Oxford 5000, IELTS...)">
+    <input id="mfDesc" class="input" type="text" placeholder="Mô tả ngắn (tùy chọn)">
+    <div>
+      <label style="display:block;font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">Biểu tượng</label>
+      <div id="mfIconGrid" class="icon-picker"></div>
+    </div>
+    <button class="btn btn-green btn-lg" data-action="save-folder">Lưu thư mục</button>
+  </div>
+</div>
+
+<!-- ==================== MODAL: TẠO / SỬA BỘ TỪ ==================== -->
+<div id="modalDeck" class="modal-bg hidden">
+  <div class="modal">
+    <div class="modal-head"><h3 class="modal-title" id="mdTitle">+ Tạo bộ từ mới</h3><button class="icon-btn" data-action="close-modal" data-modal="modalDeck">✕</button></div>
+    <input id="mdName" class="input input-lg" type="text" placeholder="Tên bộ từ * (VD: Unit 1 - Gia đình...)">
+    <div>
+      <label style="display:block;font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">Biểu tượng</label>
+      <div id="mdIconGrid" class="icon-picker"></div>
+    </div>
+    <button class="btn btn-green btn-lg" data-action="save-deck">Lưu bộ từ</button>
+  </div>
+</div>
+
+<!-- ==================== MODAL 1: + NHẬP TỪ VỰNG (EXCEL + AI ASSIST) ==================== -->
+<div id="modalImport" class="modal-bg hidden">
+  <div class="modal modal-xl">
+    <div class="modal-head">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <h3 class="modal-title">Thêm vào bộ từ:</h3>
+        <select id="impTargetDeck" class="input" style="width:auto;min-width:170px;padding:7px 10px;"></select>
+        <button class="btn btn-soft btn-sm" data-action="imp-new-deck">+ Tạo mới</button>
+      </div>
+      <button class="icon-btn" data-action="close-modal" data-modal="modalImport">✕</button>
+    </div>
+
+    <div class="toolbar">
+      <div class="dropdown-wrap">
+        <button class="btn btn-green btn-sm" data-action="toggle-imp-menu">↑ Nhập file ▾</button>
+        <div id="impFileMenu" class="dropdown-menu hidden">
+          <label class="dd-item" style="cursor:pointer;"><span>📂</span><span>Chọn file .csv / .txt</span><input id="impFileIn" type="file" accept=".csv,.txt,.tsv,text/csv,text/plain" class="hidden"></label>
+          <button class="dd-item" data-action="toggle-imp-paste"><span>📋</span><span>Dán danh sách nhanh</span></button>
+        </div>
+      </div>
+      <button class="btn btn-soft btn-sm" data-action="toggle-imp-guide">? Hướng dẫn</button>
+      <button class="btn btn-ai btn-sm" id="btnBatchAi" data-action="batch-ai-fill">✨ AI tự điền ô trống</button>
+    </div>
+
+    <div id="impGuideBox" class="hidden" style="background:var(--sky-soft);color:var(--sky-ink);border-radius:14px;padding:12px 14px;font-size:13px;font-weight:700;line-height:1.5;">
+      • Gõ từ tiếng Anh rồi nhấn <strong>Tab</strong> hoặc rời ô để tự tra phiên âm IPA.<br>
+      • Nhấn nút <strong>✨</strong> ở từng dòng để AI tự điền Nghĩa, IPA, Loại từ, Ví dụ &amp; Ghi chú.<br>
+      • Hỗ trợ nhập file <strong>.csv / .txt</strong> lớn (Oxford 5000, Destination, English Vocabulary in Use) và tự chia nhỏ 50–100 từ/bộ.
+    </div>
+
+    <div id="impPasteBox" class="hidden card stack" style="padding:12px;gap:8px;background:var(--surface-2);">
+      <textarea id="impPasteArea" class="input" rows="4" style="font-family:monospace;" placeholder="Hello - Xin chào&#10;Resilient&#9;Kiên cường&#10;Opportunity, Cơ hội"></textarea>
+      <div class="toolbar" style="justify-content:space-between;">
+        <select id="impSplit" class="input" style="width:auto;padding:7px 10px;">
+          <option value="0">Đưa vào bảng bên dưới</option>
+          <option value="50">Tự chia 50 từ/bộ khi lưu</option>
+          <option value="100">Tự chia 100 từ/bộ khi lưu</option>
+        </select>
+        <div class="toolbar">
+          <button class="btn btn-violet-soft btn-sm" data-action="parse-paste-to-table" data-ai="1">Tách + ✨ AI điền</button>
+          <button class="btn btn-green btn-sm" data-action="parse-paste-to-table" data-ai="0">Tách vào bảng</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="max-height:48vh;">
+      <table class="wtable" style="min-width:960px;">
+        <thead>
+          <tr>
+            <th style="width:36px;text-align:center;">#</th>
+            <th style="width:150px;">TỪ VỰNG *</th>
+            <th style="width:120px;">PHIÊN ÂM</th>
+            <th style="width:155px;">NGHĨA *</th>
+            <th style="width:95px;">LOẠI TỪ</th>
+            <th style="width:165px;">VÍ DỤ</th>
+            <th>GHI CHÚ</th>
+            <th style="width:46px;text-align:center;">AI</th>
+            <th style="width:44px;"></th>
+          </tr>
+        </thead>
+        <tbody id="exTbody"></tbody>
+      </table>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+      <div class="toolbar">
+        <button class="btn btn-soft btn-sm" data-action="ex-add" data-n="1">+ Thêm dòng</button>
+        <button class="btn btn-soft btn-sm" data-action="ex-add" data-n="5">+ Thêm 5 dòng</button>
+      </div>
+      <div class="toolbar">
+        <button class="btn btn-soft" data-action="close-modal" data-modal="modalImport">Hủy</button>
+        <button class="btn btn-green btn-lg" id="btnExSave" data-action="ex-save">Lưu 0 từ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL 2: ⚡ TẠO TỪ VỰNG VỚI AI (3 TABS) ==================== -->
+<div id="modalAi" class="modal-bg hidden">
+  <div class="modal modal-ai">
+    <div class="modal-head">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <h3 class="modal-title">⚡ Tạo từ vựng với AI</h3>
+        <select id="aiTargetDeck" class="input" style="width:auto;min-width:155px;padding:6px 10px;"></select>
+        <button class="btn btn-soft btn-sm" data-action="ai-new-deck">+ Tạo mới</button>
+      </div>
+      <button class="icon-btn" data-action="close-modal" data-modal="modalAi">✕</button>
+    </div>
+
+    <div id="aiStep1" class="stack" style="gap:12px;">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--surface-2);padding:5px;border-radius:14px;">
+        <button class="btn btn-sm btn-green ai-tab" data-action="set-ai-tab" data-t="topic">Nhập chủ đề</button>
+        <button class="btn btn-sm btn-soft ai-tab" data-action="set-ai-tab" data-t="reading">Đọc hiểu</button>
+        <button class="btn btn-sm btn-soft ai-tab" data-action="set-ai-tab" data-t="file">Ảnh / File</button>
+      </div>
+
+      <div id="aiPaneTopic" class="stack" style="gap:10px;">
+        <input id="aiTopic" class="input input-lg" type="text" placeholder="Nhập chủ đề (VD: Công nghệ, Du lịch, Môi trường...)">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <select id="aiLevel" class="input" style="width:auto;"><option value="A1">A1</option><option value="A2">A2</option><option value="B1" selected>B1</option><option value="B2">B2</option><option value="C1">C1</option><option value="C2">C2</option></select>
+          <select id="aiCount" class="input" style="width:auto;"><option value="5">5 từ</option><option value="10">10 từ</option><option value="15" selected>15 từ</option><option value="20">20 từ</option><option value="30">30 từ</option></select>
+          <input id="aiContext" class="input" type="text" placeholder="Ngữ cảnh (IELTS, TOEIC, Giao tiếp...)" style="flex:1;min-width:160px;">
+        </div>
+      </div>
+
+      <div id="aiPaneReading" class="hidden">
+        <textarea id="aiReading" class="input" rows="6" placeholder="Dán đoạn văn, bài báo hoặc email tiếng Anh để AI trích xuất từ vựng hay..."></textarea>
+      </div>
+
+      <div id="aiPaneFile" class="hidden stack" style="gap:10px;">
+        <label class="dropzone" id="aiDropzone">
+          <div style="font-size:30px;margin-bottom:4px;">📤</div>
+          <div style="font-size:14.5px;font-weight:900;color:var(--green-ink);">Chọn ảnh / PDF / TXT / CSV hoặc nhấn Ctrl+V để dán ảnh</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px;">Hỗ trợ JPG, PNG, WEBP, PDF, TXT, CSV</div>
+          <input id="aiFileIn" type="file" accept="image/*,.pdf,.txt,.csv" class="hidden">
+        </label>
+        <div id="aiFileChip" class="hidden" style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:12px;background:var(--surface-2);">
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+            <img id="aiImgThumb" class="hidden" alt="preview" style="width:42px;height:42px;object-fit:cover;border-radius:8px;">
+            <span id="aiFileName" class="truncate" style="font-size:13px;font-weight:800;"></span>
+          </div>
+          <button class="btn btn-rose-soft btn-sm" data-action="clear-ai-file">×</button>
+        </div>
+      </div>
+
+      <button class="btn btn-green btn-lg" id="btnRunAi" data-action="run-ai">⚡ Tạo từ vựng với AI</button>
+    </div>
+
+    <div id="aiStep2" class="hidden stack" style="gap:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <button class="btn btn-soft btn-sm" data-action="ai-back">← Tạo lại</button>
+        <div class="toolbar">
+          <button class="btn btn-soft btn-sm" data-action="ai-chk-all" data-v="1">Chọn tất cả</button>
+          <button class="btn btn-soft btn-sm" data-action="ai-chk-all" data-v="0">Bỏ chọn</button>
+        </div>
+      </div>
+      <div class="table-wrap" style="max-height:42vh;">
+        <table class="wtable" style="min-width:620px;">
+          <thead><tr><th style="width:36px;"></th><th>TỪ VỰNG</th><th>IPA</th><th>NGHĨA</th><th>LOẠI TỪ</th></tr></thead>
+          <tbody id="aiRevTbody"></tbody>
+        </table>
+      </div>
+      <button class="btn btn-green btn-lg" id="btnSaveAi" data-action="save-ai">Lưu 0 từ đã chọn</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SMALL MODALS ==================== -->
+<div id="modalQuizPick" class="modal-bg hidden">
+  <div class="modal" style="max-width:360px;">
+    <div class="modal-head"><h3 class="modal-title">Chọn kiểu Trắc nghiệm</h3><button class="icon-btn" data-action="close-modal" data-modal="modalQuizPick">✕</button></div>
+    <button class="btn btn-soft btn-lg" data-action="start-quiz" data-sub="en-vi">Từ → Nghĩa</button>
+    <button class="btn btn-soft btn-lg" data-action="start-quiz" data-sub="context">Ngữ cảnh (Câu ví dụ)</button>
+    <button class="btn btn-soft btn-lg" data-action="start-quiz" data-sub="vi-en">Nghĩa → Từ</button>
+  </div>
+</div>
+
+<div id="modalSpecialPick" class="modal-bg hidden">
+  <div class="modal" style="max-width:380px;">
+    <div class="modal-head"><h3 class="modal-title">Chế độ Đặc biệt</h3><button class="icon-btn" data-action="close-modal" data-modal="modalSpecialPick">✕</button></div>
+    <button class="btn btn-ai btn-lg" data-action="start-special" data-sub="mixed">🎲 Hỗn hợp</button>
+    <button class="btn btn-soft btn-lg" data-action="start-special" data-sub="translate">🌐 Dịch câu AI</button>
+    <button class="btn btn-soft btn-lg" data-action="start-special" data-sub="sentence">✍️ Đặt câu AI</button>
+    <button class="btn btn-soft btn-lg" data-action="start-special" data-sub="pronounce">🎤 Luyện phát âm</button>
+  </div>
+</div>
+
+<div id="modalPublish" class="modal-bg hidden">
+  <div class="modal">
+    <div class="modal-head"><h3 class="modal-title">+ Chia sẻ bộ từ</h3><button class="icon-btn" data-action="close-modal" data-modal="modalPublish">✕</button></div>
+    <select id="pubDeck" class="input input-lg"></select>
+    <input id="pubDesc" class="input" type="text" placeholder="Mô tả ngắn bộ từ...">
+    <div id="pubOfficialWrap" class="hidden stack" style="gap:8px;padding:12px;border-radius:14px;background:var(--green-soft);border:1.5px solid rgba(22,163,74,0.35);">
+      <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;color:var(--green-ink);cursor:pointer;">
+        <input id="pubIsOfficial" type="checkbox" style="width:18px;height:18px;accent-color:#16a34a;">
+        <span>Ghim làm Bộ từ chính thức (Admin)</span>
+      </label>
+      <div style="display:grid;grid-template-columns:1fr 110px;gap:8px;">
+        <input id="pubSeries" class="input" type="text" placeholder="Lộ trình (VD: Oxford 5000)">
+        <input id="pubOrder" class="input" type="number" min="1" placeholder="Bài #">
+      </div>
+    </div>
+    <button class="btn btn-green btn-lg" id="btnConfirmPub" data-action="confirm-pub">Đăng lên Cộng đồng</button>
+  </div>
+</div>
+
+<div id="modalComDetail" class="modal-bg hidden">
+  <div class="modal modal-md">
+    <div class="modal-head">
+      <div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <h3 class="modal-title" id="cdTitle">Bộ từ</h3>
+          <span class="pill pill-green" id="cdVer">v1</span>
+          <span id="cdOfficialBadge" class="badge-official hidden"></span>
+        </div>
+        <div id="cdMeta" style="font-size:12px;color:var(--muted);"></div>
+      </div>
+      <button class="icon-btn" data-action="close-modal" data-modal="modalComDetail">✕</button>
+    </div>
+    <div id="cdDesc" style="font-size:13.5px;color:var(--muted);"></div>
+    <div class="toolbar">
+      <button class="btn btn-sky btn-sm" data-action="com-study">▷ Học ngay</button>
+      <select id="cdTargetFolder" class="input" style="width:auto;min-width:170px;"></select>
+      <button class="btn btn-green btn-sm" id="cdSaveBtn" data-action="com-save">Lưu về Bộ từ của tôi</button>
+      <button class="btn btn-rose-soft btn-sm" data-action="com-like">❤️ <span id="cdLikes">0</span></button>
+    </div>
+    <div id="cdWords" style="max-height:170px;overflow-y:auto;border:2px solid var(--border);border-radius:14px;padding:6px 12px;"></div>
+    <form id="cdSugForm" style="display:flex;gap:6px;flex-wrap:wrap;">
+      <input id="cdSugT" class="input" type="text" placeholder="Đề xuất từ EN..." style="flex:1;min-width:110px;">
+      <input id="cdSugM" class="input" type="text" placeholder="Nghĩa VI..." style="flex:1;min-width:110px;">
+      <button class="btn btn-soft btn-sm" type="submit">Đề xuất</button>
+    </form>
+    <div id="cdSugList" class="stack" style="gap:6px;"></div>
+    <form id="cdComForm" style="display:flex;gap:6px;">
+      <input id="cdComIn" class="input" type="text" placeholder="Bình luận...">
+      <button class="btn btn-sky btn-sm" type="submit">Gửi</button>
+    </form>
+    <div id="cdComList" class="stack" style="gap:6px;max-height:120px;overflow-y:auto;"></div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: TÀI KHOẢN & CÀI ĐẶT (NO SFX, NO JSON) ==================== -->
+<div id="modalAccount" class="modal-bg hidden">
+  <div class="modal">
+    <div class="modal-head"><h3 class="modal-title">Tài khoản &amp; Cài đặt</h3><button class="icon-btn" data-action="close-modal" data-modal="modalAccount">✕</button></div>
+
+    <div id="accLoggedIn" class="hidden stack" style="gap:10px;">
+      <div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:var(--green-soft);">
+        <div class="avatar" id="accAvatar">U</div>
+        <div style="min-width:0;flex:1;"><div id="accName" style="font-weight:900;font-size:14.5px;"></div><div id="accEmail" style="font-size:12px;color:var(--muted);"></div></div>
+      </div>
+      <div style="display:flex;gap:8px;"><input id="accDispIn" class="input" type="text" placeholder="Tên hiển thị"><button class="btn btn-green btn-sm" data-action="save-dispname">Lưu</button></div>
+      <button class="btn btn-rose-soft" data-action="sign-out">Đăng xuất</button>
+    </div>
+
+    <div id="accLoggedOut" class="stack" style="gap:10px;">
+      <button class="btn btn-soft btn-lg" data-action="google-login">G &nbsp;Đăng nhập với Google</button>
+      <input id="accEmailIn" class="input" type="email" placeholder="Email">
+      <input id="accPassIn" class="input" type="password" placeholder="Mật khẩu (tối thiểu 6 ký tự)">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button class="btn btn-green" data-action="email-login">Đăng nhập</button>
+        <button class="btn btn-sky" data-action="email-signup">Đăng ký</button>
+      </div>
+    </div>
+
+    <div class="stack" style="border-top:2px solid var(--border);padding-top:12px;gap:8px;">
+      <label style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;">Trợ lý AI (Gemini API Key tùy chọn)</label>
+      <div style="display:flex;gap:8px;"><input id="cfgAiKey" class="input" type="password" placeholder="AIza... (lưu cục bộ trên trình duyệt)"><button class="btn btn-green btn-sm" data-action="save-aikey">Lưu</button></div>
+    </div>
+
+    <div style="border-top:2px solid var(--border);padding-top:12px;">
+      <button class="btn btn-soft" data-action="toggle-theme" style="width:100%;justify-content:space-between;"><span>Giao diện Sáng / Tối</span><span id="cfgThemeTxt">Sáng</span></button>
+    </div>
+
+    <details style="border-top:2px solid var(--border);padding-top:10px;">
+      <summary style="cursor:pointer;font-size:13px;font-weight:800;color:var(--muted);">Cấu hình máy chủ (nâng cao)</summary>
+      <div class="stack" style="margin-top:8px;gap:8px;">
+        <textarea id="cfgFbJson" class="input" rows="3" style="font-family:monospace;font-size:12px;" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}'></textarea>
+        <button class="btn btn-sky btn-sm" data-action="save-fb">Kết nối máy chủ</button>
+      </div>
+    </details>
+  </div>
+</div>
+
+<div id="toastHost" class="toast-host"></div>
+
+<script type="module">
+// Optional Official Decks & Firebase config
+const DEFAULT_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDmC54EXKJ-B2QhhTGbMK8lo1hVvhj77v0",
+  authDomain: "luyentu-web.firebaseapp.com",
+  projectId: "luyentu-web",
+  storageBucket: "luyentu-web.firebasestorage.app",
+  messagingSenderId: "472723780405",
+  appId: "1:472723780405:web:aaca0879db863b55bb127c"
+};
+const ADMIN_UIDS = [];
+const COM_CACHE_KEY = 'luyentu_com_cache_v1';
+const COM_CACHE_TTL_MS = 10 * 60 * 1000;
+
+// Optional safe Firebase dynamic import so load never fails offline
+let fbMod = null;
+async function loadFbSdk() {
+  if (fbMod) return fbMod;
+  try {
+    const [a, au, fs] = await Promise.all([
+      import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+      import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
+      import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+    ]);
+    fbMod = { ...a, ...au, ...fs };
+    return fbMod;
+  } catch { return null; }
+}
+
+// ==================== INLINE SVG ICONS ====================
+const ICONS = {
+  grad: '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+  folder: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
+  swords: '<polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/>',
+  trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+  globe: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+  user: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  chev: '<polyline points="6 9 12 15 18 9"/>',
+  layers: '<rect x="3" y="5" width="18" height="14" rx="3"/><line x1="7" y1="10" x2="17" y2="10"/><line x1="7" y1="14" x2="13" y2="14"/>',
+  check: '<polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/>',
+  headphones: '<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>',
+  star: '<polygon points="12 2 14.9 8.6 22 9.3 16.6 14 18.2 21 12 17.3 5.8 21 7.4 14 2 9.3 9.1 8.6 12 2"/>',
+  spkOn: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+  spkOff: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>',
+  moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+  sun: '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>',
+  book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+  rocket: '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>',
+  bolt: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+  target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+  heart: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
+  mic: '<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/>',
+  trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/>',
+  play: '<polygon points="6 4 20 12 6 20 6 4"/>'
+};
+const PICK_ICONS = ['folder', 'book', 'rocket', 'star', 'bolt', 'target', 'trophy', 'globe', 'flame', 'heart', 'mic', 'layers'];
+const icon = (n, sz = 18) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${ICONS[n] || ICONS.folder}</svg>`;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const uid = (p) => `${p}-${Date.now()}-${Math.random().toString(36).slice(2,6)}`;
+const openM = (id) => $(id)?.classList.remove('hidden');
+const closeM = (id) => $(id)?.classList.add('hidden');
+
+function hydrateIcons() {
+  const logo = '<svg width="30" height="30" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="11" fill="#16a34a"/><circle cx="13.5" cy="17" r="2.2" fill="#fff"/><circle cx="22.5" cy="17" r="2.2" fill="#fff"/><path d="M14 22.5C15.8 24.4 20.2 24.4 22 22.5" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/></svg>';
+  $('logoDesktop').innerHTML = logo; $('logoMobile').innerHTML = logo;
+  document.querySelectorAll('[data-ic]').forEach(el => { el.innerHTML = icon(el.dataset.ic, Number(el.dataset.size) || 18); });
+}
+
+// ==================== SAFE LOCAL STORAGE (100% BLANK INITIAL STATE) ====================
+const STORE_KEY = 'luyentu_v8_blank';
+const blankData = () => ({ xp: 0, weekXp: 0, wins: 0, streak: 0, lastDate: '', muted: false, accent: 'US', dark: false, aiKey: '', fbJson: '', displayName: '', folders: [], decks: [], history: [], communityLocal: [], officialProgress: {} });
+let data = blankData();
+try { const raw = localStorage.getItem(STORE_KEY); if (raw) data = { ...blankData(), ...JSON.parse(raw) }; } catch {}
+const saveLocal = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch {} };
+
+let app = null, auth = null, db = null, user = null;
+let unsubRooms = null, unsubActiveRoom = null;
+let liveRooms = [], activeRoom = null, communityDecks = [], rankUsers = [];
+
+const isAdminUser = () => !!(user && ADMIN_UIDS.includes(user.uid));
+const clearComCache = () => { try { sessionStorage.removeItem(COM_CACHE_KEY); } catch {} };
+function sortCommunityList(items) {
+  return [...items].sort((a, b) => {
+    const offDiff = (b.isOfficial ? 1 : 0) - (a.isOfficial ? 1 : 0);
+    if (offDiff !== 0) return offDiff;
+    if (a.isOfficial && b.isOfficial) {
+      const sDiff = String(a.series || '').localeCompare(String(b.series || ''), 'vi');
+      if (sDiff !== 0) return sDiff;
+      const oDiff = (Number(a.order) || 0) - (Number(b.order) || 0);
+      if (oDiff !== 0) return oDiff;
+    }
+    return (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0);
+  });
+}
+
+let ui = {
+  page: 'study', tier: 'folders',
+  activeFolderId: null, activeDeckId: null, activeComId: null,
+  editFolderId: null, editDeckId: null,
+  mfIcon: 'folder', mdIcon: 'book', ddFilter: 'all',
+  exRows: [], aiTab: 'topic', aiFile: null, aiPreview: [],
+  rankKey: 'weekXp'
+};
+let sess = { mode: null, sub: null, comId: null, words: [], deckLabel: '', idx: 0, xp: 0, ok: 0, combo: 0, flipped: false, showTypeCheck: false, done: false, dir: 'vi-en', hint: 0, rate: 1, hearts: 5, timer: 300, iv: null, mL: null, mR: null, mDone: {} };
+
+// ==================== TOAST (6s UNDO) & CONFETTI ====================
+function toast(msg, type = '', undoFn = null) {
+  const h = $('toastHost'); if (!h) return;
+  const d = document.createElement('div'); d.className = `toast ${type}`;
+  const sp = document.createElement('span'); sp.textContent = msg; d.appendChild(sp);
+  let alive = true; const kill = () => { if (!alive) return; alive = false; d.remove(); };
+  if (undoFn) {
+    const b = document.createElement('button'); b.className = 'undo-btn'; b.textContent = 'Hoàn tác';
+    b.addEventListener('click', () => { try { undoFn(); } catch {} kill(); });
+    d.appendChild(b);
+  }
+  h.appendChild(d); setTimeout(kill, undoFn ? 6000 : 2600);
+}
+function confetti() {
+  const l = $('confettiLayer'); if (!l) return;
+  l.innerHTML = ''; l.classList.remove('hidden');
+  const cols = ['#16a34a','#0ea5e9','#f97316','#8b5cf6','#ec4899','#eab308'];
+  for (let i = 0; i < 42; i++) {
+    const p = document.createElement('div'); p.className = 'confetti-p';
+    p.style.left = `${Math.random() * 100}vw`; p.style.background = cols[i % cols.length];
+    p.style.animationDuration = `${1.2 + Math.random() * 1.2}s`;
+    l.appendChild(p);
+  }
+  setTimeout(() => { l.classList.add('hidden'); l.innerHTML = ''; }, 2800);
+}
+
+// ==================== UNIFIED DUOLINGO SFX ENGINE ====================
+const Sfx = {
+  ctx: null, comp: null, unlocked: false,
+  ensure() {
+    try {
+      if (!this.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+        this.ctx = new AC();
+        try {
+          const c = this.ctx.createDynamicsCompressor();
+          c.threshold.setValueAtTime(-14, this.ctx.currentTime); c.ratio.setValueAtTime(6, this.ctx.currentTime);
+          c.connect(this.ctx.destination); this.comp = c;
+        } catch { this.comp = this.ctx.destination; }
+      }
+      if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+      if (!this.unlocked) {
+        const b = this.ctx.createBuffer(1, 1, 22050), s = this.ctx.createBufferSource();
+        s.buffer = b; s.connect(this.ctx.destination); s.start(0); this.unlocked = true;
+      }
+      return this.ctx;
+    } catch { return null; }
+  },
+  tone(f, d = 0, dur = 0.14, type = 'sine', v = 1, endF = 0) {
+    try {
+      if (data.muted) return;
+      const ctx = this.ensure(); if (!ctx) return;
+      const t0 = ctx.currentTime + d, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type; o.frequency.setValueAtTime(f, t0);
+      if (endF) o.frequency.exponentialRampToValueAtTime(Math.max(40, endF), t0 + dur);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(Math.min(0.4, 0.24 * v), t0 + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(this.comp || ctx.destination);
+      o.start(t0); o.stop(t0 + dur + 0.03);
+    } catch {}
+  },
+  shift(f, s) { return f * Math.pow(2, Math.min(7, Math.max(0, s)) / 12); },
+  correct(combo = 1) { const s = Math.min(7, combo - 1); this.tone(this.shift(659.25, s), 0, 0.13, 'triangle', 0.9); this.tone(this.shift(987.77, s), 0.075, 0.25, 'sine', 0.95); },
+  wrong() { this.tone(196, 0, 0.12, 'triangle', 0.8, 155); this.tone(155, 0.1, 0.22, 'triangle', 0.7, 118); },
+  pop() { this.tone(540, 0, 0.03, 'sine', 0.22, 700); },
+  flip() { this.tone(420, 0, 0.04, 'sine', 0.18, 620); },
+  chime() { this.tone(783.99, 0, 0.12, 'sine', 0.65); this.tone(1046.5, 0.06, 0.18, 'sine', 0.6); },
+  victory() { [523.25, 659.25, 783.99, 1046.5, 987.77, 1318.51].forEach((f, i) => this.tone(f, i * 0.085, i === 5 ? 0.5 : 0.17, 'triangle', 0.85)); },
+  defeat() { [392, 349.23, 293.66].forEach((f, i) => this.tone(f, i * 0.14, 0.22, 'triangle', 0.65, 220)); }
+};
+['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => Sfx.ensure(), { once: true, passive: true }));
+
+// ==================== REAL US/UK DICTIONARY AUDIO ENGINE ====================
+const AudioEng = {
+  cache: new Map(), cur: null,
+  async fetchDict(word) {
+    try {
+      const clean = String(word || '').trim().toLowerCase();
+      if (!/^[a-z'-]+$/.test(clean)) return null;
+      const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(clean)}`);
+      if (!res.ok) return null;
+      const d = await res.json(), e0 = d[0] || {}, ph = d.flatMap(x => x.phonetics || []);
+      const us = ph.find(p => p.audio?.toLowerCase().includes('-us.mp3'))?.audio || ph.find(p => p.audio)?.audio || '';
+      const uk = ph.find(p => p.audio?.toLowerCase().includes('-uk.mp3'))?.audio || us;
+      const ipa = e0.phonetic || ph.find(p => p.text)?.text || '';
+      const pos = e0.meanings?.[0]?.partOfSpeech || '';
+      return { ipa, pos, us, uk };
+    } catch { return null; }
+  },
+  async speak(text, wObj = null, rate = 1) {
+    try {
+      if (!text || data.muted) return;
+      if (this.cur) { try { this.cur.pause(); } catch {} this.cur = null; }
+      if (window.speechSynthesis) try { window.speechSynthesis.cancel(); } catch {}
+      const clean = String(text).trim(), acc = data.accent || 'US';
+      let url = wObj ? (acc === 'UK' ? wObj.uk : wObj.us) : '';
+      const key = `${clean.toLowerCase()}|${acc}`;
+      if (!url && /^[a-zA-Z'-]+$/.test(clean)) {
+        if (this.cache.has(key)) url = this.cache.get(key);
+        else {
+          const info = await this.fetchDict(clean);
+          if (info) {
+            this.cache.set(`${clean.toLowerCase()}|US`, info.us || '');
+            this.cache.set(`${clean.toLowerCase()}|UK`, info.uk || '');
+            url = acc === 'UK' ? info.uk : info.us;
+            if (wObj) { wObj.us = info.us; wObj.uk = info.uk; }
+          } else this.cache.set(key, '');
+        }
+      }
+      if (url) { try { const a = new Audio(url); a.playbackRate = rate; this.cur = a; await a.play(); return; } catch {} }
+      if (window.speechSynthesis) {
+        const vs = window.speechSynthesis.getVoices() || [], lang = acc === 'UK' ? 'en-GB' : 'en-US';
+        const pick = vs.find(v => v.lang === lang && /Natural|Google|Samantha|Daniel/i.test(v.name)) || vs.find(v => v.lang === lang);
+        const u = new SpeechSynthesisUtterance(clean); if (pick) u.voice = pick; u.lang = lang; u.rate = rate;
+        window.speechSynthesis.speak(u);
+      }
+    } catch {}
+  }
+};
+
+// ==================== GEMINI AI ENGINE ====================
+const AiEng = {
+  parse(raw) {
+    const t = String(raw || '').replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
+    try { return JSON.parse(t); } catch {
+      const m = t.match(/(\[[\s\S]*\]|\{[\s\S]*\})/); if (m) return JSON.parse(m[1]);
+      throw new Error('Dữ liệu AI trả về không hợp lệ.');
+    }
+  },
+  async call(parts, expectJson = false) {
+    const key = data.aiKey || '';
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`;
+    const body = { contents: [{ role: 'user', parts }] };
+    if (expectJson) body.generationConfig = { responseMimeType: 'application/json' };
+    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (!res.ok) throw new Error('Không gọi được AI. Kiểm tra Gemini API Key trong Cài đặt nếu dùng độc lập.');
+    const j = await res.json();
+    const txt = j?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    if (!txt) throw new Error('AI không trả về nội dung.');
+    return expectJson ? this.parse(txt) : txt.trim();
+  },
+  async enrichOne(term) {
+    return await this.call([{ text: `Provide English vocabulary details for Vietnamese learner for "${term}". Return ONLY JSON object: {"ipa":"/.../","meaning":"Vietnamese meaning","pos":"noun/verb/adj/adv/phrase","example":"1 short natural English sentence","note":"synonym/usage tip in Vietnamese"}` }], true);
+  },
+  async enrichBatch(terms) {
+    const res = await this.call([{ text: `Provide English vocabulary details for Vietnamese learners for these words: ${JSON.stringify(terms)}. Return ONLY JSON array matching the same order: [{"term":"","ipa":"/.../","meaning":"Vietnamese","pos":"","example":"","note":""}]` }], true);
+    return Array.isArray(res) ? res : [];
+  }
+};
+
+// ==================== FIREBASE CONNECTION & CLOUD SYNC ====================
+async function initFirebase(rawJson = null) {
+  try {
+    const defaultCfg = DEFAULT_FIREBASE_CONFIG && DEFAULT_FIREBASE_CONFIG.apiKey ? DEFAULT_FIREBASE_CONFIG : null;
+    const cfg = rawJson ? JSON.parse(rawJson) : (defaultCfg || (typeof __firebase_config !== 'undefined' && __firebase_config ? JSON.parse(__firebase_config) : (data.fbJson ? JSON.parse(data.fbJson) : null)));
+    if (!cfg || !cfg.apiKey) return;
+    const sdk = await loadFbSdk(); if (!sdk) return;
+    app = sdk.initializeApp(cfg, `lt-${Date.now()}`);
+    auth = sdk.getAuth(app); db = sdk.getFirestore(app);
+    // Load Official & Community decks right away so guests can browse & study without logging in
+    loadCommunityDecks(false);
+    sdk.onAuthStateChanged(auth, async (u) => {
+      user = u && !u.isAnonymous ? u : null;
+      if (user) {
+        await syncUserProfile(user);
+        subscribeWaitingRooms();
+        const snap = await sdk.getDoc(sdk.doc(db, 'users', user.uid, 'library', 'main'));
+        if (snap.exists()) {
+          const remote = snap.data();
+          if (remote.folders?.length || remote.decks?.length || (remote.officialProgress && Object.keys(remote.officialProgress).length)) {
+            data.folders = remote.folders || [];
+            data.decks = remote.decks || [];
+            data.history = remote.history || [];
+            data.officialProgress = { ...(data.officialProgress || {}), ...(remote.officialProgress || {}) };
+            saveLocal();
+          } else await pushCloudLibrary();
+        } else await pushCloudLibrary();
+      } else {
+        if (unsubRooms) { unsubRooms(); unsubRooms = null; }
+        if (unsubActiveRoom) { unsubActiveRoom(); unsubActiveRoom = null; }
+        liveRooms = [];
+      }
+      renderChrome(); renderPage();
+    });
+  } catch {}
+}
+
+async function syncUserProfile(u) {
+  if (!db || !u || !fbMod) return;
+  try {
+    const ref = fbMod.doc(db, 'users', u.uid), snap = await fbMod.getDoc(ref), ex = snap.exists() ? snap.data() : {};
+    data.xp = Math.max(data.xp || 0, ex.xp || 0);
+    data.weekXp = Math.max(data.weekXp || 0, ex.weekXp || 0);
+    data.wins = Math.max(data.wins || 0, ex.wins || 0);
+    data.streak = Math.max(data.streak || 0, ex.streak || 0);
+    const name = data.displayName || u.displayName || u.email?.split('@')[0] || 'Học viên';
+await fbMod.setDoc(ref, { uid: u.uid, displayName: name, photoURL: u.photoURL || '', xp: data.xp, weekXp: data.weekXp, wins: data.wins, streak: data.streak, updatedAt: Date.now() }, { merge: true });
+  } catch {}
+}
+
+async function pushCloudLibrary() {
+  if (!db || !user || !fbMod) return;
+  try {
+    await fbMod.setDoc(fbMod.doc(db, 'users', user.uid, 'library', 'main'), { folders: data.folders, decks: data.decks, history: data.history, officialProgress: data.officialProgress || {}, updatedAt: Date.now() });
+    await fbMod.setDoc(fbMod.doc(db, 'users', user.uid), { displayName: data.displayName || user.displayName || user.email?.split('@')[0] || 'Học viên', xp: data.xp, weekXp: data.weekXp, wins: data.wins, streak: data.streak, updatedAt: Date.now() }, { merge: true });
+  } catch {}
+}
+
+function persist() { saveLocal(); if (db && user) pushCloudLibrary(); renderChrome(); renderPage(); }
+function addXp(xp, isWin = false) {
+  data.xp = (data.xp || 0) + xp; data.weekXp = (data.weekXp || 0) + xp;
+  if (isWin) data.wins = (data.wins || 0) + 1;
+  const today = new Date().toISOString().slice(0, 10);
+  if (data.lastDate !== today) { data.streak = (data.streak || 0) + 1; data.lastDate = today; }
+}
+
+// ==================== HELPERS & SM-2 ====================
+const getFolder = (id) => data.folders.find(f => f.id === id) || null;
+const getDeck = (id) => data.decks.find(d => d.id === id) || null;
+const allWords = () => data.decks.flatMap(d => (d.words || []).map(w => ({ ...w, _did: d.id, _ref: w })));
+function sm2(w, q) {
+  if (!w.srs) w.srs = { reps: 0, iv: 0, ease: 2.5, due: 0 };
+  const s = w.srs;
+  if (q < 3) { s.reps = 0; s.iv = 1; w.wrong = (w.wrong || 0) + 1; w.mastered = false; }
+  else {
+    s.iv = s.reps === 0 ? 1 : s.reps === 1 ? 6 : Math.round(s.iv * s.ease);
+    s.ease = Math.max(1.3, s.ease + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02)));
+    s.reps++; if (q >= 4) w.mastered = true;
+  }
+  s.due = Date.now() + s.iv * 86400000;
+}
+function ensureActiveDeckForModal(selectId) {
+  if (!data.decks.length) {
+    if (!data.folders.length) data.folders.push({ id: uid('f'), name: 'Thư mục chung', desc: '', icon: 'folder' });
+    const nd = { id: uid('d'), folderId: data.folders[0].id, name: 'Bộ từ mới', icon: 'book', words: [] };
+    data.decks.push(nd); ui.activeFolderId = data.folders[0].id; ui.activeDeckId = nd.id; persist();
+  }
+  const sel = $(selectId);
+  sel.innerHTML = data.decks.map(d => `<option value="${esc(d.id)}">${esc(d.name)} (${d.words.length} từ)</option>`).join('');
+  if (ui.activeDeckId && data.decks.some(d => d.id === ui.activeDeckId)) sel.value = ui.activeDeckId;
+}
+
+// ==================== CHROME & NAVIGATION ====================
+const PAGE_TITLES = { study: 'Học từ của tôi', mysets: 'Bộ từ của tôi', arena: 'Thi đấu', rank: 'Xếp hạng', community: 'Cộng đồng' };
+function renderChrome() {
+  document.documentElement.classList.toggle('dark', !!data.dark);
+  $('sbThemeIc').innerHTML = icon(data.dark ? 'sun' : 'moon', 18);
+  $('sbThemeLbl').textContent = data.dark ? 'Chế độ Sáng' : 'Chế độ Tối';
+  $('cfgThemeTxt').textContent = data.dark ? 'Tối' : 'Sáng';
+  $('pageTitle').textContent = PAGE_TITLES[ui.page] || 'LuyệnTừ';
+  $('hdrStreak').textContent = data.streak || 0;
+  $('hdrXp').textContent = data.xp || 0;
+  $('hdrSfx').className = `icon-btn ${data.muted ? 'sfx-off' : 'sfx-on'}`;
+  $('hdrSfx').innerHTML = icon(data.muted ? 'spkOff' : 'spkOn', 18);
+  document.querySelectorAll('.accent-btn').forEach(b => b.classList.toggle('active', b.dataset.accent === data.accent));
+  document.querySelectorAll('.sb-tab[data-page], .bnav-btn[data-page]').forEach(b => b.classList.toggle('active', b.dataset.page === ui.page));
+
+  const name = user ? (data.displayName || user.displayName || user.email?.split('@')[0] || 'Học viên') : 'Chưa đăng nhập';
+  $('sbName').textContent = name;
+  $('sbSync').textContent = user ? 'Đã đồng bộ đám mây' : 'Chế độ cục bộ';
+  $('sbAvatar').innerHTML = user?.photoURL ? `<img src="${esc(user.photoURL)}" alt="">` : esc(name.charAt(0).toUpperCase());
+
+  $('accLoggedIn').classList.toggle('hidden', !user);
+  $('accLoggedOut').classList.toggle('hidden', !!user);
+  if (user) {
+    $('accName').textContent = name; $('accEmail').textContent = user.email || ''; $('accDispIn').value = name;
+    $('accAvatar').innerHTML = user.photoURL ? `<img src="${esc(user.photoURL)}" alt="">` : esc(name.charAt(0).toUpperCase());
+  }
+  $('cfgAiKey').value = data.aiKey || ''; $('cfgFbJson').value = data.fbJson || '';
+}
+
+function stopTimer() { if (sess.iv) { clearInterval(sess.iv); sess.iv = null; } }
+function setPage(p) {
+  stopTimer(); ui.page = p;
+  ['study', 'mysets', 'arena', 'rank', 'community'].forEach(k => $(`page${k.charAt(0).toUpperCase() + k.slice(1)}`).classList.toggle('hidden', k !== p));
+  if (p === 'study') { $('studyHub').classList.remove('hidden'); $('studySession').classList.add('hidden'); }
+  if (p === 'mysets') showTier('folders');
+  renderChrome(); renderPage();
+}
+function showTier(t) {
+  ui.tier = t;
+  $('tierFolders').classList.toggle('hidden', t !== 'folders');
+  $('tierDecks').classList.toggle('hidden', t !== 'decks');
+  $('tierDeckDetail').classList.toggle('hidden', t !== 'detail');
+}
+function renderPage() {
+  if (ui.page === 'study') renderStudyHub();
+  else if (ui.page === 'mysets') { if (ui.tier === 'folders') renderFolders(); else if (ui.tier === 'decks') renderFolderDecks(); else renderDeckDetail(); }
+  else if (ui.page === 'arena') renderArena();
+  else if (ui.page === 'rank') renderRank();
+  else renderCommunity();
+}
+
+// ==================== TAB 1: HỌC TỪ CỦA TÔI ====================
+function getStudyFiltered(forceSrs = false) {
+  const did = forceSrs ? 'all' : ($('stDeck').value || 'all');
+  const flt = forceSrs ? 'srs' : ($('stFilter').value || 'unmastered');
+  const ord = $('stOrder').value || 'random', lim = $('stLimit').value || '20', now = Date.now();
+  let list = (did === 'all' ? allWords() : (getDeck(did)?.words || []).map(w => ({ ...w, _did: did, _ref: w })));
+  list = list.filter(w => {
+    if (flt === 'unmastered') return !w.mastered;
+    if (flt === 'mastered') return !!w.mastered;
+    if (flt === 'learning') return !w.mastered && w.srs && w.srs.reps > 0;
+    if (flt === 'srs') return !w.srs || !w.srs.due || w.srs.due <= now;
+    return true;
+  });
+  if (ord === 'random') list.sort(() => Math.random() - 0.5);
+  else if (ord === 'newest') list.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  else if (ord === 'oldest') list.sort((a, b) => (a.ts || 0) - (b.ts || 0));
+  else if (ord === 'az') list.sort((a, b) => String(a.term).localeCompare(String(b.term)));
+  if (!forceSrs && lim !== 'all') list = list.slice(0, Number(lim));
+  return list;
+}
+
+function renderOfficialQuickBox() {
+  const list = sortCommunityList(getComList().filter(c => c.isOfficial)).slice(0, 6);
+  $('officialQuickBox').classList.toggle('hidden', list.length === 0);
+  $('officialQuickGrid').innerHTML = list.map(c => `
+    <div class="official-item">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+        <span class="badge-official">★ Chính thức${c.series ? ` · ${esc(c.series)}` : ''}${c.order ? ` #${Number(c.order)}` : ''}</span>
+        <span class="pill pill-sky">${(c.words || []).length} từ</span>
+      </div>
+      <div class="truncate" style="font-size:15px;font-weight:900;">${esc(c.name)}</div>
+      <div style="font-size:12px;color:var(--muted);flex:1;">${esc(c.desc || '')}</div>
+      <div style="display:flex;gap:6px;margin-top:auto;">
+        <button class="btn btn-green btn-sm" style="flex:1;" data-action="com-quick-study" data-id="${esc(c.id)}">▷ Học ngay</button>
+        <button class="btn btn-soft btn-sm" data-action="open-com" data-id="${esc(c.id)}">Xem</button>
+      </div>
+    </div>`).join('');
+}
+
+function renderStudyHub() {
+  const sel = $('stDeck'), prev = sel.value;
+  sel.innerHTML = `<option value="all">Tất cả bộ từ</option>` + data.decks.map(d => {
+    const f = getFolder(d.folderId);
+    return `<option value="${esc(d.id)}">${f ? `${esc(f.name)} / ` : ''}${esc(d.name)} (${d.words.length})</option>`;
+  }).join('');
+  if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+
+  const ready = getStudyFiltered(false).length;
+  $('stReadyBadge').textContent = `${ready} TỪ SẴN SÀNG`;
+  $('stHintEmpty').classList.toggle('hidden', allWords().length > 0);
+  const due = allWords().filter(w => !w.srs || !w.srs.due || w.srs.due <= Date.now()).length;
+  $('srsDueBadge').textContent = `${due} đến hạn`;
+
+  renderOfficialQuickBox();
+
+  $('histCount').textContent = `${data.history.length} phiên`;
+  $('histList').innerHTML = data.history.length
+    ? data.history.slice(0, 8).map(h => `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:13px;background:var(--surface-2);font-size:13px;font-weight:700;flex-wrap:wrap;">
+          <span><span class="pill pill-green">${esc(h.mode)}</span> ${esc(h.deck || 'Tất cả')} · ${esc(h.score)}</span>
+          <span style="color:var(--sky-ink);">+${h.xp} XP</span>
+        </div>`).join('')
+    : `<div style="text-align:center;color:var(--muted);font-size:13.5px;padding:14px;">Chưa có phiên luyện tập nào. Hãy chọn 1 dạng bài ở trên để bắt đầu!</div>`;
+}
+
+function launchStudy(mode, sub = null, forceDeckId = null) {
+  if (forceDeckId) { ui.page = 'study'; ['study','mysets','arena','rank','community'].forEach(k => $(`page${k.charAt(0).toUpperCase()+k.slice(1)}`).classList.toggle('hidden', k !== 'study')); renderChrome(); renderStudyHub(); $('stDeck').value = forceDeckId; }
+  const list = getStudyFiltered(mode === 'srs');
+  if (!list.length) { Sfx.wrong(); toast('Chưa có từ nào sẵn sàng với bộ lọc hiện tại.', 'err'); return; }
+  if (mode === 'quiz' && !sub) { openM('modalQuizPick'); return; }
+  if (mode === 'special' && !sub) { openM('modalSpecialPick'); return; }
+  stopTimer();
+  const dSel = $('stDeck');
+  sess = { mode, sub, comId: null, words: list, deckLabel: dSel.options[dSel.selectedIndex]?.text || 'Tất cả', idx: 0, xp: 0, ok: 0, combo: 0, flipped: false, showTypeCheck: false, done: false, dir: 'vi-en', hint: 0, rate: 1, hearts: 5, timer: 300, iv: null, mL: null, mR: null, mDone: {} };
+  const lbl = { flashcard: 'Flashcard', quiz: 'Trắc nghiệm', match: 'Nối từ', typing: 'Gõ từ', listening: 'Nghe viết', srs: 'Ôn tập SRS', mixed: 'Hỗn hợp', translate: 'Dịch câu AI', sentence: 'Đặt câu AI', pronounce: 'Phát âm' };
+  $('sessBadge').textContent = lbl[mode] || mode; $('sessCombo').classList.add('hidden'); $('sessExtra').innerHTML = '';
+  if (mode === 'listening') $('sessExtra').innerHTML = [0.75, 1, 1.25].map(r => `<button class="btn btn-sm ${r === 1 ? 'btn-teal' : 'btn-soft'}" data-action="set-rate" data-r="${r}">${r}x</button>`).join('');
+  else if (mode === 'typing') $('sessExtra').innerHTML = `<button class="btn btn-green-soft btn-sm" id="btnDir" data-action="flip-dir">VN → EN</button>`;
+  else if (mode === 'match') {
+    sess.iv = setInterval(() => {
+      sess.timer--; const c = $('mClock'); if (c) c.textContent = `${sess.timer}s`;
+      if (sess.timer <= 0) { stopTimer(); Sfx.defeat(); sess.idx = sess.words.length; renderSession(); }
+    }, 1000);
+  }
+  $('studyHub').classList.add('hidden'); $('studySession').classList.remove('hidden');
+  renderSession();
+}
+
+function launchCommunityStudy(comId) {
+  const c = getComList().find(x => x.id === comId);
+  if (!c || !(c.words || []).length) { toast('Bộ từ này chưa có từ vựng.', 'err'); return; }
+  if (!data.officialProgress) data.officialProgress = {};
+  if (!data.officialProgress[c.id]) data.officialProgress[c.id] = {};
+  const list = c.words.map((w, idx) => {
+    const wid = w.id || `${c.id}_${idx + 1}`;
+    if (!data.officialProgress[c.id][wid]) data.officialProgress[c.id][wid] = { mastered: false, srs: null, wrong: 0 };
+    return { ...w, id: wid, _did: c.id, _ref: data.officialProgress[c.id][wid] };
+  });
+  stopTimer();
+  ui.page = 'study';
+  ['study','mysets','arena','rank','community'].forEach(k => $(`page${k.charAt(0).toUpperCase()+k.slice(1)}`).classList.toggle('hidden', k !== 'study'));
+  renderChrome();
+  sess = { mode: 'flashcard', sub: null, comId: c.id, words: list, deckLabel: c.name, idx: 0, xp: 0, ok: 0, combo: 0, flipped: false, showTypeCheck: false, done: false, dir: 'vi-en', hint: 0, rate: 1, hearts: 5, timer: 300, iv: null, mL: null, mR: null, mDone: {} };
+  $('sessBadge').textContent = 'Flashcard'; $('sessCombo').classList.add('hidden'); $('sessExtra').innerHTML = '';
+  $('studyHub').classList.add('hidden'); $('studySession').classList.remove('hidden');
+  renderSession();
+}
+
+function sOk(w, pts = 2) {
+  sess.combo++; sess.ok++; sess.xp += pts;
+  if (sess.combo === 3 || sess.combo === 5 || sess.combo % 10 === 0) { Sfx.chime(); confetti(); } else Sfx.correct(sess.combo);
+  $('sessCombo').textContent = `🔥 x${sess.combo}`; $('sessCombo').classList.toggle('hidden', sess.combo < 2);
+}
+function sWrong() { sess.combo = 0; Sfx.wrong(); $('sessCombo').classList.add('hidden'); }
+
+function renderSession() {
+  const tot = sess.words.length;
+  $('sessCounter').textContent = `${Math.min(sess.idx + 1, tot)}/${tot}`;
+  $('sessXp').textContent = `+${sess.xp} XP`;
+  $('sessBar').style.width = `${(sess.idx / Math.max(1, tot)) * 100}%`;
+  if (sess.mode !== 'match' && sess.idx >= tot) {
+    stopTimer(); $('sessBar').style.width = '100%';
+    const earned = sess.xp + 10, acc = Math.round((sess.ok / Math.max(1, tot)) * 100);
+    addXp(earned); Sfx.victory(); confetti();
+    data.history.unshift({ mode: $('sessBadge').textContent, deck: sess.deckLabel, score: `${sess.ok}/${tot} (${acc}%)`, xp: earned, ts: Date.now() });
+    data.history = data.history.slice(0, 30); persist();
+    $('sessStage').innerHTML = `<div class="card" style="padding:30px 18px;text-align:center;"><div style="font-size:48px;">🎉</div><h3 style="margin:8px 0 4px;font-size:22px;font-weight:900;">Hoàn thành bài học!</h3><p style="margin:0 0 18px;font-size:14px;color:var(--muted);">Chính xác <strong>${sess.ok}/${tot} (${acc}%)</strong> · <strong>+${earned} XP</strong></p><div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;"><button class="btn btn-green" data-action="replay-sess">Học lại</button><button class="btn btn-soft" data-action="exit-session">Xong</button></div></div>`;
+    return;
+  }
+  const w = sess.words[sess.idx], m = sess.mode;
+  if (m === 'flashcard' || m === 'srs') uiFlashcard(w);
+  else if (m === 'quiz') uiQuiz(w, sess.sub);
+  else if (m === 'match') uiMatch();
+  else if (m === 'typing') uiTyping(w);
+  else if (m === 'listening') uiListening(w);
+  else if (m === 'mixed') { const p = ['quiz','typing','listening','flashcard'][sess.idx % 4]; if (p === 'quiz') uiQuiz(w, 'en-vi'); else if (p === 'typing') uiTyping(w); else if (p === 'listening') uiListening(w); else uiFlashcard(w); }
+  else if (m === 'translate') uiAiTrans(w);
+  else if (m === 'sentence') uiAiSent(w);
+  else if (m === 'pronounce') uiPronounce(w);
+}
+
+function uiFlashcard(w) {
+  sess.flipped = false; AudioEng.speak(w.term, w._ref || w);
+  $('sessStage').innerHTML = `
+    <div class="stack">
+      <div class="perspective fc-wrap" data-action="fc-flip">
+        <div class="fc-inner" id="fcInner">
+          <div class="fc-face fc-front">
+            <div style="font-size:32px;font-weight:900;">${esc(w.term)}</div>
+            <div style="margin-top:8px;font-size:14px;opacity:0.9;">${esc(w.pos || '')} ${esc(w.ipa || '')}</div>
+            <div style="position:absolute;bottom:14px;font-size:11.5px;opacity:0.78;">Space hoặc nhấn thẻ để lật</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div style="font-size:26px;font-weight:900;">${esc(w.meaning || '(Chưa có nghĩa)')}</div>
+            ${w.example ? `<p style="margin:10px 0 0;font-size:13.5px;font-style:italic;color:var(--muted);">"${esc(w.example)}"</p>` : ''}
+            ${w.note ? `<p style="margin:6px 0 0;font-size:12px;color:var(--sky-ink);">${esc(w.note)}</p>` : ''}
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-soft btn-sm" data-action="fc-prev">← Trước</button>
+        <button class="btn btn-sky btn-sm" data-action="fc-spk">🔊 Nghe</button>
+        <button class="btn btn-soft btn-sm" data-action="fc-tog-type">⌨️ Gõ kiểm tra</button>
+        <button class="btn btn-soft btn-sm" data-action="fc-next">Tiếp →</button>
+      </div>
+      ${sess.showTypeCheck ? `<form id="fcTypeForm" style="display:flex;gap:8px;"><input id="fcTypeIn" class="input" type="text" placeholder="Gõ lại từ tiếng Anh..."><button class="btn btn-green btn-sm" type="submit">Kiểm tra</button></form>` : ''}
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+        <button class="btn btn-rose btn-sm" data-action="fc-rate" data-q="1">Quên</button>
+        <button class="btn btn-orange btn-sm" data-action="fc-rate" data-q="2">Khó</button>
+        <button class="btn btn-sky btn-sm" data-action="fc-rate" data-q="4">Nhớ</button>
+        <button class="btn btn-green btn-sm" data-action="fc-rate" data-q="5">Dễ</button>
+      </div>
+    </div>`;
+}
+
+function uiQuiz(w, sub = 'en-vi') {
+  sess.done = false;
+  const pool = allWords().filter(x => x.id !== w.id).sort(() => Math.random() - 0.5).slice(0, 3);
+  const opts = [w, ...pool].sort(() => Math.random() - 0.5);
+  let qh = sub === 'en-vi' ? (AudioEng.speak(w.term, w._ref || w), `<div style="font-size:30px;font-weight:900;">${esc(w.term)}</div><div style="font-size:13px;color:var(--muted);font-family:monospace;">${esc(w.ipa || '')}</div>`)
+    : sub === 'vi-en' ? `<div style="font-size:24px;font-weight:900;color:var(--orange-ink);">${esc(w.meaning || w.term)}</div>`
+    : `<div style="font-size:18px;font-weight:800;">${w.example ? esc(w.example).replace(new RegExp(w.term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),'_____') : esc(w.meaning)}</div>`;
+  $('sessStage').innerHTML = `<div class="card" id="qCard" style="padding:22px;text-align:center;"><div style="margin-bottom:16px;">${qh}</div><div class="quiz-grid">${opts.map((o, i) => `<button class="quiz-opt" data-action="quiz-pick" data-id="${esc(o.id)}">${i+1}. ${esc(sub === 'en-vi' ? (o.meaning || o.term) : o.term)}</button>`).join('')}</div><div id="qExp" class="hidden" style="margin-top:12px;font-size:13px;font-weight:700;color:var(--muted);"></div></div>`;
+}
+
+function uiMatch() {
+  const b = sess.words.slice(0, 6), L = [...b].sort(() => Math.random() - 0.5), R = [...b].sort(() => Math.random() - 0.5);
+  const hs = Array.from({ length: 5 }, (_, i) => i < sess.hearts ? '❤️' : '🤍').join('');
+  $('sessStage').innerHTML = `<div class="card" style="padding:16px;"><div style="display:flex;justify-content:space-between;font-weight:900;margin-bottom:12px;"><span id="mHearts">${hs}</span><span>⏱ <span id="mClock">${sess.timer}s</span></span></div><div class="match-grid"><div>${L.map(x => `<button class="match-tile ml" data-action="match-l" data-id="${esc(x.id)}">${esc(x.term)}</button>`).join('')}</div><div>${R.map(x => `<button class="match-tile mr" data-action="match-r" data-id="${esc(x.id)}">${esc(x.meaning || x.term)}</button>`).join('')}</div></div></div>`;
+}
+
+function uiTyping(w) {
+  sess.done = false; sess.hint = 0; const viEn = sess.dir === 'vi-en';
+  $('sessStage').innerHTML = `<div class="card" id="tCard" style="padding:22px;text-align:center;"><div style="font-size:24px;font-weight:900;margin-bottom:8px;">${esc(viEn ? (w.meaning || w.term) : w.term)}</div><div id="tHint" style="font-family:monospace;color:var(--yellow-ink);min-height:20px;margin-bottom:10px;"></div><form id="tForm" class="stack" style="max-width:360px;margin:0 auto;gap:10px;"><input id="tIn" class="input input-lg" type="text" autocomplete="off" style="text-align:center;font-weight:800;" placeholder="${viEn ? 'Gõ từ tiếng Anh...' : 'Gõ nghĩa tiếng Việt...'}"><div style="display:flex;justify-content:center;gap:8px;"><button type="button" class="btn btn-yellow btn-sm" data-action="t-hint">Gợi ý</button><button type="submit" class="btn btn-green btn-sm" id="tSub">Kiểm tra</button></div></form><div id="tFb" class="hidden" style="margin-top:12px;padding:11px;border-radius:12px;font-size:13.5px;font-weight:800;"></div></div>`;
+  setTimeout(() => $('tIn')?.focus(), 40);
+}
+
+function uiListening(w) {
+  sess.done = false; sess.hint = 0; AudioEng.speak(w.term, w._ref || w, sess.rate);
+  $('sessStage').innerHTML = `<div class="card" id="lCard" style="padding:22px;text-align:center;"><button class="btn btn-teal" data-action="l-play" style="width:68px;height:68px;border-radius:999px;margin:0 auto 12px;">${icon('spkOn', 28)}</button><div id="lHint" style="font-family:monospace;color:var(--yellow-ink);min-height:20px;margin-bottom:10px;"></div><form id="lForm" class="stack" style="max-width:360px;margin:0 auto;gap:10px;"><input id="lIn" class="input input-lg" type="text" autocomplete="off" style="text-align:center;font-weight:800;" placeholder="Gõ từ bạn nghe được..."><div style="display:flex;justify-content:center;gap:8px;"><button type="button" class="btn btn-yellow btn-sm" data-action="l-hint">Gợi ý</button><button type="submit" class="btn btn-teal btn-sm" id="lSub">Kiểm tra</button></div></form><div id="lFb" class="hidden" style="margin-top:12px;padding:11px;border-radius:12px;font-size:13.5px;font-weight:800;"></div></div>`;
+  setTimeout(() => $('lIn')?.focus(), 40);
+}
+
+async function uiAiTrans(w) {
+  $('sessStage').innerHTML = `<div class="card" style="padding:24px;text-align:center;color:var(--muted);">⚡ AI đang tạo câu cho "${esc(w.term)}"...</div>`;
+  let vi = `Hãy đặt một câu dịch có dùng từ "${w.meaning || w.term}".`;
+  try { vi = await AiEng.call([{ text: `Write 1 short natural Vietnamese sentence whose English translation uses "${w.term}". Return ONLY the Vietnamese sentence.` }]); } catch {}
+  $('sessStage').innerHTML = `<div class="card stack" style="padding:18px;"><div style="text-align:center;"><span class="pill pill-violet">Dịch câu AI · ${esc(w.term)}</span><div style="font-size:18px;font-weight:900;margin-top:8px;">"${esc(vi)}"</div></div><textarea id="aiTrIn" class="input" rows="3" placeholder="Nhập câu dịch tiếng Anh..."></textarea><div style="display:flex;justify-content:flex-end;gap:8px;"><button class="btn btn-soft btn-sm" data-action="fc-next">Tiếp →</button><button class="btn btn-ai btn-sm" data-action="grade-trans" data-vi="${esc(vi)}">Chấm AI</button></div><div id="aiTrOut" class="hidden" style="padding:12px;border-radius:12px;background:var(--surface-2);font-size:13.5px;"></div></div>`;
+}
+
+function uiAiSent(w) {
+  $('sessStage').innerHTML = `<div class="card stack" style="padding:18px;"><div style="text-align:center;"><span class="pill pill-green">Đặt câu AI</span><div style="font-size:28px;font-weight:900;margin-top:6px;">${esc(w.term)}</div><div style="font-size:13px;color:var(--muted);">${esc(w.meaning || '')}</div></div><textarea id="aiSeIn" class="input" rows="3" placeholder="Đặt 1 câu tiếng Anh có chứa từ này..."></textarea><div style="display:flex;justify-content:flex-end;gap:8px;"><button class="btn btn-soft btn-sm" data-action="fc-next">Tiếp →</button><button class="btn btn-ai btn-sm" data-action="grade-sent">Chấm AI</button></div><div id="aiSeOut" class="hidden" style="padding:12px;border-radius:12px;background:var(--surface-2);font-size:13.5px;"></div></div>`;
+}
+
+function uiPronounce(w) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  $('sessStage').innerHTML = `<div class="card" style="padding:22px;text-align:center;"><div style="font-size:30px;font-weight:900;">${esc(w.term)}</div><div style="font-size:13px;color:var(--muted);margin:4px 0 12px;">${esc(w.ipa || '')} · ${esc(w.meaning || '')}</div><button class="btn btn-sky btn-sm" data-action="fc-spk">🔊 Nghe mẫu</button>${!SR ? `<div style="margin-top:14px;padding:10px;border-radius:12px;background:var(--yellow-soft);color:var(--yellow-ink);font-size:13px;font-weight:700;">Mở bằng Chrome hoặc Edge để dùng Micro luyện phát âm.</div>` : `<div style="margin:14px 0;"><button class="btn btn-green btn-lg" data-action="do-mic">🎤 Bấm để đọc</button></div><div id="micOut" style="font-size:13.5px;font-weight:800;"></div>`}<div style="display:flex;justify-content:flex-end;margin-top:12px;"><button class="btn btn-soft btn-sm" data-action="fc-next">Từ tiếp →</button></div></div>`;
+}
+
+// ==================== TAB 2: BỘ TỪ CỦA TÔI (3 TIERS) ====================
+function renderFolders() {
+  $('foldersEmpty').classList.toggle('hidden', data.folders.length > 0);
+  $('foldersGrid').innerHTML = data.folders.map(f => {
+    const fDecks = data.decks.filter(d => d.folderId === f.id);
+    const totalW = fDecks.reduce((a, d) => a + (d.words?.length || 0), 0);
+    const masteredW = fDecks.reduce((a, d) => a + (d.words?.filter(w => w.mastered).length || 0), 0);
+    const pct = totalW ? Math.round((masteredW / totalW) * 100) : 0;
+    return `
+      <div class="folder-card" data-action="open-folder" data-id="${esc(f.id)}">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+          <span style="width:44px;height:44px;border-radius:14px;background:var(--green-soft);color:var(--green-ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;">${icon(f.icon || 'folder', 22)}</span>
+          <div style="min-width:0;flex:1;">
+            <h3 class="truncate" style="margin:0;font-size:16px;font-weight:900;">${esc(f.name)}</h3>
+            <div style="font-size:12px;font-weight:700;color:var(--muted);margin-top:2px;">${fDecks.length} bộ từ · ${totalW} từ vựng</div>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:4px;"><span>Tiến độ</span><span style="color:var(--green-ink);">${pct}%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function renderFolderDecks() {
+  const f = getFolder(ui.activeFolderId); if (!f) { showTier('folders'); renderFolders(); return; }
+  const fDecks = data.decks.filter(d => d.folderId === f.id);
+  const totalW = fDecks.reduce((a, d) => a + (d.words?.length || 0), 0);
+  const masteredW = fDecks.reduce((a, d) => a + (d.words?.filter(w => w.mastered).length || 0), 0);
+  const pct = totalW ? Math.round((masteredW / totalW) * 100) : 0;
+
+  $('fdCrumb').textContent = f.name;
+  $('fdIcon').innerHTML = icon(f.icon || 'folder', 24);
+  $('fdName').textContent = f.name;
+  $('fdDesc').textContent = f.desc || 'Chọn bộ từ để xem danh sách hoặc nhập thêm từ mới.';
+  $('fdBadgeDecks').textContent = `${fDecks.length} bộ từ`;
+  $('fdBadgeWords').textContent = `${totalW} từ vựng`;
+  $('fdBadgePct').textContent = `${pct}% hoàn thành`;
+  $('fdProgBar').style.width = `${pct}%`;
+
+  $('decksEmpty').classList.toggle('hidden', fDecks.length > 0);
+  $('decksGrid').innerHTML = fDecks.map((d, i) => {
+    const t = d.words?.length || 0, m = d.words?.filter(w => w.mastered).length || 0, p = t ? Math.round((m / t) * 100) : 0;
+    return `
+      <div class="deck-card" data-action="open-deck" data-id="${esc(d.id)}">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <span class="deck-num">#${i + 1}</span>
+            <div style="min-width:0;">
+              <h3 class="truncate" style="margin:0;font-size:15.5px;font-weight:900;">${esc(d.name)}</h3>
+              <div style="font-size:12px;font-weight:700;color:var(--muted);">${m}/${t} từ (${p}%)</div>
+            </div>
+          </div>
+          <button class="btn btn-green btn-sm" data-action="quick-study-deck" data-id="${esc(d.id)}">Học ngay</button>
+        </div>
+        <div class="bar-track" style="height:8px;"><div class="bar-fill" style="width:${p}%;"></div></div>
+      </div>`;
+  }).join('');
+}
+
+function renderDeckDetail() {
+  const d = getDeck(ui.activeDeckId); if (!d) { showTier('decks'); renderFolderDecks(); return; }
+  const f = getFolder(d.folderId);
+  $('ddCrumbFolder').textContent = f ? f.name : 'Thư mục';
+  $('ddCrumbDeck').textContent = d.name;
+  const t = d.words.length, m = d.words.filter(w => w.mastered).length, p = t ? Math.round((m / t) * 100) : 0;
+  $('ddIcon').innerHTML = icon(d.icon || 'book', 22);
+  $('ddTitle').textContent = d.name;
+  $('ddMeta').textContent = `${t} từ vựng · ${m}/${t} đã thuộc (${p}%)`;
+  $('ddBar').style.width = `${p}%`;
+
+  document.querySelectorAll('.dd-fpill').forEach(b => b.className = `btn btn-sm dd-fpill ${b.dataset.f === ui.ddFilter ? 'btn-green' : 'btn-soft'}`);
+  const q = ($('ddSearch').value || '').trim().toLowerCase();
+  const rows = d.words.filter(w => {
+    if (ui.ddFilter === 'mastered' && !w.mastered) return false;
+    if (ui.ddFilter === 'unmastered' && w.mastered) return false;
+    return !q || w.term.toLowerCase().includes(q) || (w.meaning || '').toLowerCase().includes(q);
+  });
+
+  const emptyHtml = `<div style="text-align:center;padding:24px;color:var(--muted);font-size:14px;">Chưa có từ vựng nào. Dùng thanh nhập nhanh, <strong>+ Nhập từ vựng</strong> hoặc <strong>⚡ Tạo từ với AI</strong> ở trên.</div>`;
+  $('ddTbody').innerHTML = rows.length ? rows.map(w => `
+    <tr>
+      <td>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button class="icon-btn" style="width:34px;height:34px;color:var(--green-ink);" data-action="play-w" data-id="${esc(w.id)}">${icon('spkOn', 15)}</button>
+          <div style="min-width:0;flex:1;">
+            <input class="cell-in" style="font-weight:800;padding:4px 6px;min-height:34px;" data-wid="${esc(w.id)}" data-wf="term" value="${esc(w.term)}">
+            <input class="cell-in" style="font-family:monospace;font-size:12px;color:var(--muted);padding:2px 6px;min-height:26px;" data-wid="${esc(w.id)}" data-wf="ipa" value="${esc(w.ipa || '')}" placeholder="/.../">
+          </div>
+        </div>
+      </td>
+      <td><input class="cell-in" data-wid="${esc(w.id)}" data-wf="meaning" value="${esc(w.meaning || '')}"></td>
+      <td><input class="cell-in" style="text-transform:uppercase;font-size:12px;font-weight:700;" data-wid="${esc(w.id)}" data-wf="pos" value="${esc(w.pos || '')}" placeholder="noun"></td>
+      <td><input class="cell-in" style="font-size:13px;" data-wid="${esc(w.id)}" data-wf="example" value="${esc(w.example || '')}" placeholder="Ví dụ / ghi chú..."></td>
+      <td style="text-align:right;white-space:nowrap;padding-right:8px;">
+        <button class="btn btn-sm ${w.mastered ? 'btn-green-soft' : 'btn-soft'}" style="min-height:32px;padding:4px 8px;" data-action="tog-m" data-id="${esc(w.id)}">${w.mastered ? '✓' : 'Chưa'}</button>
+        <button class="btn btn-rose-soft btn-sm" style="min-height:32px;padding:4px 8px;" data-action="del-w" data-id="${esc(w.id)}">${icon('trash', 14)}</button>
+      </td>
+    </tr>`).join('') : `<tr><td colspan="5">${emptyHtml}</td></tr>`;
+
+  $('ddCards').innerHTML = rows.length ? rows.map(w => `
+    <div class="card" style="padding:12px;display:flex;flex-direction:column;gap:6px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+          <button class="icon-btn" style="width:34px;height:34px;color:var(--green-ink);" data-action="play-w" data-id="${esc(w.id)}">${icon('spkOn', 15)}</button>
+          <div style="min-width:0;">
+            <div style="font-weight:900;font-size:15.5px;">${esc(w.term)} ${w.pos ? `<span class="pill pill-sky" style="font-size:10px;padding:2px 6px;">${esc(w.pos)}</span>` : ''}</div>
+            ${w.ipa ? `<div style="font-family:monospace;font-size:12px;color:var(--muted);">${esc(w.ipa)}</div>` : ''}
+          </div>
+        </div>
+        <div style="display:flex;gap:5px;">
+          <button class="btn btn-sm ${w.mastered ? 'btn-green-soft' : 'btn-soft'}" style="min-height:32px;padding:4px 8px;" data-action="tog-m" data-id="${esc(w.id)}">${w.mastered ? '✓' : 'Chưa'}</button>
+          <button class="btn btn-rose-soft btn-sm" style="min-height:32px;padding:4px 8px;" data-action="del-w" data-id="${esc(w.id)}">${icon('trash', 14)}</button>
+        </div>
+      </div>
+      <div style="font-size:14px;font-weight:800;color:var(--green-ink);">${esc(w.meaning || '')}</div>
+      ${w.example ? `<div style="font-size:12.5px;color:var(--muted);font-style:italic;">"${esc(w.example)}"</div>` : ''}
+    </div>`).join('') : emptyHtml;
+}
+
+// ==================== TAB 3: THI ĐẤU 1v1 ====================
+function subscribeWaitingRooms() {
+  if (!db || !fbMod) return;
+  if (unsubRooms) unsubRooms();
+  const q = fbMod.query(fbMod.collection(db, 'match_rooms'), fbMod.where('status', '==', 'waiting'));
+  unsubRooms = fbMod.onSnapshot(q, snap => {
+    liveRooms = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (ui.page === 'arena' && !activeRoom) renderArena();
+  }, () => {});
+}
+
+function renderArena() {
+  const signedOut = !user;
+  const noCloud = user && !db;
+  $('arenaNeedAuth').classList.toggle('hidden', !signedOut);
+  $('arenaNoCloud').classList.toggle('hidden', !noCloud);
+  $('arenaLobby').classList.toggle('hidden', signedOut || noCloud || !!activeRoom);
+  $('arenaRoom').classList.toggle('hidden', signedOut || noCloud || !activeRoom);
+  if (signedOut || noCloud) return;
+  if (activeRoom) { renderActiveRoom(); return; }
+
+  const sel = $('rmDeck'), prev = sel.value;
+  sel.innerHTML = data.decks.length ? data.decks.map(d => `<option value="${esc(d.id)}">${esc(d.name)} (${d.words.length} từ)</option>`).join('') : '<option value="">(Chưa có bộ từ)</option>';
+  if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+
+  $('liveRoomsList').innerHTML = liveRooms.length
+    ? liveRooms.map(r => `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-radius:14px;background:var(--surface-2);flex-wrap:wrap;"><div><strong>${esc(r.deckName)}</strong> <span class="pill pill-sky">${esc(r.code)}</span><div style="font-size:12px;color:var(--muted);">Chủ phòng: ${esc(r.hostName)} · ${r.count} câu</div></div><button class="btn btn-green btn-sm" data-action="join-room" data-id="${esc(r.id)}">Vào đấu</button></div>`).join('')
+    : `<div style="text-align:center;padding:16px;font-size:13.5px;color:var(--muted);font-weight:700;">Chưa có phòng nào đang chờ. Tạo phòng và gửi mã cho bạn bè ngay!</div>`;
+}
+
+function joinRoomListener(roomId) {
+  if (!db || !fbMod) return;
+  if (unsubActiveRoom) unsubActiveRoom();
+  unsubActiveRoom = fbMod.onSnapshot(fbMod.doc(db, 'match_rooms', roomId), snap => {
+    if (!snap.exists()) { activeRoom = null; renderArena(); toast('Phòng đấu đã đóng.'); return; }
+    activeRoom = { id: snap.id, ...snap.data() }; renderArena();
+  });
+}
+
+function renderActiveRoom() {
+  const r = activeRoom, isHost = r.hostUid === user.uid;
+  const hs = r.scores?.[r.hostUid] || 0, gs = r.guestUid ? (r.scores?.[r.guestUid] || 0) : 0;
+  if (r.status === 'waiting') {
+    $('arenaRoom').innerHTML = `<div class="card stack" style="padding:24px;text-align:center;"><div style="font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;">Mã phòng 1v1</div><div style="font-size:34px;font-weight:900;letter-spacing:4px;color:var(--green-ink);">${esc(r.code)}</div><div style="font-size:14px;font-weight:700;">${esc(r.deckName)} · ${r.count} câu</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0;"><div style="padding:12px;border-radius:14px;background:var(--green-soft);"><strong>${esc(r.hostName)}</strong><div style="font-size:12px;">Chủ phòng</div></div><div style="padding:12px;border-radius:14px;background:var(--surface-2);"><strong>${r.guestName ? esc(r.guestName) : 'Đang chờ...'}</strong><div style="font-size:12px;">${r.guestName ? 'Sẵn sàng' : 'Gửi mã cho bạn bè'}</div></div></div><div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">${isHost && r.guestUid ? `<button class="btn btn-green btn-lg" data-action="start-pvp">Bắt đầu</button>` : ''}<button class="btn btn-rose-soft" data-action="leave-room">Rời phòng</button></div></div>`;
+  } else if (r.status === 'playing') {
+    const myIdx = r.progress?.[user.uid] || 0;
+    if (myIdx >= r.questions.length) {
+      if ((r.progress?.[r.hostUid] || 0) >= r.questions.length && (r.progress?.[r.guestUid] || 0) >= r.questions.length && isHost) fbMod.updateDoc(fbMod.doc(db, 'match_rooms', r.id), { status: 'finished' });
+      $('arenaRoom').innerHTML = `<div class="card" style="padding:26px;text-align:center;"><h3>Bạn đã hoàn thành! (${r.scores?.[user.uid] || 0} điểm)</h3><p style="color:var(--muted);">Đang chờ đối thủ...</p></div>`; return;
+    }
+    const q = r.questions[myIdx];
+    $('arenaRoom').innerHTML = `<div class="vs-hud"><div><strong style="font-size:13px;">${esc(r.hostName)} (${hs})</strong><div class="hp-bar"><div style="height:100%;background:var(--green);width:${((r.progress?.[r.hostUid]||0)/r.questions.length)*100}%;"></div></div></div><div style="font-size:12px;font-weight:900;">${myIdx+1}/${r.questions.length}</div><div style="text-align:right;"><strong style="font-size:13px;">${esc(r.guestName)} (${gs})</strong><div class="hp-bar"><div style="height:100%;background:var(--rose);width:${((r.progress?.[r.guestUid]||0)/r.questions.length)*100}%;"></div></div></div></div><div class="card" style="padding:22px;text-align:center;"><div style="font-size:28px;font-weight:900;margin-bottom:16px;">${esc(q.term)}</div><div class="quiz-grid">${q.opts.map((o, i) => `<button class="quiz-opt" data-action="pvp-ans" data-i="${i}">${i+1}. ${esc(o)}</button>`).join('')}</div></div>`;
+  } else {
+    const myS = r.scores?.[user.uid] || 0, opS = r.scores?.[isHost ? r.guestUid : r.hostUid] || 0;
+    $('arenaRoom').innerHTML = `<div class="card" style="padding:28px;text-align:center;"><div style="font-size:44px;">${myS > opS ? '🏆' : '🤝'}</div><h3 style="margin:6px 0;font-size:22px;font-weight:900;">${myS > opS ? 'Chiến thắng!' : myS < opS ? 'Cố gắng thêm nhé!' : 'Hòa nhau!'}</h3><p style="font-weight:800;color:var(--muted);">${esc(r.hostName)} ${hs} - ${gs} ${esc(r.guestName)}</p><button class="btn btn-green" data-action="leave-room">Về sảnh Thi đấu</button></div>`;
+  }
+}
+
+// ==================== TAB 4: XẾP HẠNG ====================
+async function renderRank() {
+  if (db && fbMod) {
+    try { const snap = await fbMod.getDocs(fbMod.collection(db, 'users')); rankUsers = snap.docs.map(d => d.data()); } catch {}
+  } else if (user) {
+    rankUsers = [{ uid: user.uid, displayName: data.displayName || user.displayName || 'Bạn', xp: data.xp, weekXp: data.weekXp, wins: data.wins, streak: data.streak }];
+  } else rankUsers = [];
+
+  document.querySelectorAll('.rk-tab').forEach(b => { b.className = `btn btn-sm rk-tab ${b.dataset.k === ui.rankKey ? 'btn-green' : 'btn-soft'}`; });
+  const k = ui.rankKey, sorted = [...rankUsers].sort((a, b) => (b[k] || 0) - (a[k] || 0));
+
+  if (!sorted.length) {
+    $('rankContent').innerHTML = `<div class="empty-box"><div style="font-size:42px;margin-bottom:8px;">🏆</div><h3 style="margin:0;font-size:19px;font-weight:900;">Chưa có dữ liệu xếp hạng</h3><p style="margin:6px 0 18px;font-size:14px;color:var(--muted);">Đăng nhập để ghi danh và cùng bạn bè đua hạng mỗi tuần!</p><button class="btn btn-green btn-lg" data-action="open-account">Đăng nhập ngay</button></div>`;
+    return;
+  }
+  const unit = k === 'wins' ? ' thắng' : k === 'streak' ? ' ngày' : ' XP';
+  const podium = sorted.length >= 3 ? `<div class="podium"><div class="pod-col pod-2"><div style="font-size:12px;font-weight:900;color:var(--muted);">#2</div><div class="truncate" style="font-size:13px;font-weight:900;margin-top:4px;">${esc(sorted[1].displayName)}</div><div style="font-size:12.5px;font-weight:800;color:var(--sky-ink);">${sorted[1][k]||0}${unit}</div></div><div class="pod-col pod-1"><div style="font-size:20px;">👑</div><div class="truncate" style="font-size:13.5px;font-weight:900;">${esc(sorted[0].displayName)}</div><div style="font-size:13px;font-weight:900;color:var(--yellow-ink);">${sorted[0][k]||0}${unit}</div></div><div class="pod-col pod-3"><div style="font-size:12px;font-weight:900;color:var(--muted);">#3</div><div class="truncate" style="font-size:13px;font-weight:900;margin-top:4px;">${esc(sorted[2].displayName)}</div><div style="font-size:12.5px;font-weight:800;color:var(--orange-ink);">${sorted[2][k]||0}${unit}</div></div></div>` : '';
+  $('rankContent').innerHTML = `${podium}<div class="stack" style="gap:7px;">${sorted.map((u, i) => `<div class="rank-row ${user && u.uid === user.uid ? 'me' : ''}"><span>#${i+1} · ${esc(u.displayName)}</span><span>${u[k]||0}${unit}</span></div>`).join('')}</div>`;
+}
+
+// ==================== TAB 5: CỘNG ĐỒNG & OFFICIAL DECKS ====================
+async function loadCommunityDecks(forceRefresh = false) {
+  if (!db || !fbMod) return;
+  if (!forceRefresh) {
+    try {
+      const raw = sessionStorage.getItem(COM_CACHE_KEY);
+      if (raw) {
+        const cached = JSON.parse(raw);
+        if (cached && Array.isArray(cached.items) && Date.now() - (cached.savedAt || 0) < COM_CACHE_TTL_MS) {
+          communityDecks = sortCommunityList(cached.items);
+          if (ui.page === 'community') renderCommunity();
+          if (ui.page === 'study') renderOfficialQuickBox();
+          return;
+        }
+      }
+    } catch {}
+  }
+  try {
+    const snap = await fbMod.getDocs(fbMod.collection(db, 'community_decks'));
+    const items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    communityDecks = sortCommunityList(items);
+    try { sessionStorage.setItem(COM_CACHE_KEY, JSON.stringify({ savedAt: Date.now(), items: communityDecks })); } catch {}
+    if (ui.page === 'community') renderCommunity();
+    if (ui.page === 'study') renderOfficialQuickBox();
+  } catch {}
+}
+
+const getComList = () => db ? communityDecks : (data.communityLocal || []);
+
+function renderCommunity() {
+  const q = ($('comSearch').value || '').trim().toLowerCase(), s = $('comSort').value;
+  let list = getComList().filter(c => !q || (c.name || '').toLowerCase().includes(q) || (c.desc || '').toLowerCase().includes(q) || (c.series || '').toLowerCase().includes(q));
+  const official = sortCommunityList(list.filter(c => c.isOfficial));
+  const regular = list.filter(c => !c.isOfficial);
+  if (s === 'saves') regular.sort((a, b) => (b.saves || 0) - (a.saves || 0));
+  else if (s === 'likes') regular.sort((a, b) => (b.likes || 0) - (a.likes || 0));
+  else regular.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+  list = [...official, ...regular];
+
+  $('comGrid').innerHTML = list.length ? list.map(c => `
+    <div class="card ${c.isOfficial ? 'com-card-official' : ''}" data-action="open-com" data-id="${esc(c.id)}" style="padding:16px;cursor:pointer;display:flex;flex-direction:column;gap:8px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap;">
+          ${c.isOfficial ? `<span class="badge-official">★ Chính thức${c.series ? ` · ${esc(c.series)}` : ''}${c.order ? ` #${Number(c.order)}` : ''}</span>` : ''}
+          <span class="pill pill-sky">${(c.words||[]).length} từ</span>
+        </div>
+        <span class="pill pill-green">v${c.version||1}</span>
+      </div>
+      <div style="font-size:15.5px;font-weight:900;">${esc(c.name)}</div>
+      <div style="font-size:12.5px;color:var(--muted);flex:1;">${esc(c.desc || '')}</div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);padding-top:8px;border-top:1px solid var(--border);"><span>${esc(c.authorName || 'Học viên')}</span><span>❤️ ${c.likes||0} · 💾 ${c.saves||0}</span></div>
+    </div>`).join('') : `<div class="empty-box" style="grid-column:1/-1;"><h3 style="margin:0;font-size:18px;font-weight:900;">Chưa có bộ từ nào được chia sẻ.</h3><p style="margin:6px 0 0;font-size:13.5px;color:var(--muted);">Bấm <strong>+ Chia sẻ bộ từ</strong> để đóng góp bộ từ đầu tiên!</p></div>`;
+}
+
+function openComDetail(id) {
+  ui.activeComId = id; const c = getComList().find(x => x.id === id); if (!c) return;
+  $('cdTitle').textContent = c.name; $('cdVer').textContent = `v${c.version || 1}`;
+  const offBadge = $('cdOfficialBadge');
+  offBadge.classList.toggle('hidden', !c.isOfficial);
+  if (c.isOfficial) offBadge.textContent = `★ Chính thức${c.series ? ` · ${c.series}` : ''}${c.order ? ` #${Number(c.order)}` : ''}`;
+  $('cdMeta').textContent = `bởi ${c.authorName || 'Học viên'} · ${(c.words || []).length} từ`;
+  $('cdDesc').textContent = c.desc || ''; $('cdLikes').textContent = c.likes || 0;
+  $('cdTargetFolder').innerHTML = data.folders.length ? data.folders.map(f => `<option value="${esc(f.id)}">📁 ${esc(f.name)}</option>`).join('') : '<option value="__new__">+ Tạo thư mục "Cộng đồng"</option>';
+  $('cdSaveBtn').textContent = data.decks.some(d => d.comId === c.id) ? 'Cập nhật từ mới' : 'Lưu về Bộ từ của tôi';
+  $('cdWords').innerHTML = (c.words || []).map(w => `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;"><strong>${esc(w.term)}</strong><span>${esc(w.meaning)}</span></div>`).join('');
+  const canApprove = !db || isAdminUser() || (user && c.authorUid === user.uid);
+  $('cdSugList').innerHTML = (c.suggestions || []).map((sg, i) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-radius:10px;background:var(--surface-2);font-size:13px;"><span><strong>${esc(sg.term)}</strong> — ${esc(sg.meaning)}</span>${canApprove ? `<button class="btn btn-green-soft btn-sm" data-action="approve-sug" data-i="${i}">Duyệt</button>` : ''}</div>`).join('');
+  $('cdComList').innerHTML = (c.comments || []).map(cm => `<div style="padding:7px 10px;border-radius:10px;background:var(--surface-2);font-size:13px;"><strong>${esc(cm.author)}:</strong> ${esc(cm.text)}</div>`).join('');
+  openM('modalComDetail');
+}
+
+// ==================== EXCEL IMPORT TABLE HELPERS ====================
+function renderExRows() {
+  $('exTbody').innerHTML = ui.exRows.map((r, i) => `
+    <tr>
+      <td style="text-align:center;font-weight:800;color:var(--muted);">${i + 1}</td>
+      <td><input class="cell-in ex-in" data-i="${i}" data-f="term" data-last="${i === ui.exRows.length - 1 ? 1 : 0}" value="${esc(r.term)}" placeholder="Từ tiếng Anh"></td>
+      <td><input class="cell-in ex-in" style="font-family:monospace;" data-i="${i}" data-f="ipa" value="${esc(r.ipa)}" placeholder="/.../"></td>
+      <td><input class="cell-in ex-in" data-i="${i}" data-f="meaning" data-last="${i === ui.exRows.length - 1 ? 1 : 0}" value="${esc(r.meaning)}" placeholder="Nghĩa Việt"></td>
+      <td><input class="cell-in ex-in" data-i="${i}" data-f="pos" value="${esc(r.pos)}" placeholder="noun"></td>
+      <td><input class="cell-in ex-in" data-i="${i}" data-f="example" value="${esc(r.example)}" placeholder="Ví dụ"></td>
+      <td><input class="cell-in ex-in" data-i="${i}" data-f="note" value="${esc(r.note)}" placeholder="Ghi chú"></td>
+      <td style="text-align:center;"><button class="btn btn-violet-soft btn-sm" style="min-height:34px;padding:4px 8px;" data-action="ex-ai-row" data-i="${i}" title="AI tự điền dòng này">✨</button></td>
+      <td style="text-align:center;"><button class="btn btn-rose-soft btn-sm" style="min-height:34px;padding:4px 8px;" data-action="ex-del" data-i="${i}">${icon('trash', 14)}</button></td>
+    </tr>`).join('');
+  updateExCount();
+}
+function updateExCount() { $('btnExSave').textContent = `Lưu ${ui.exRows.filter(r => r.term.trim() && r.meaning.trim()).length} từ`; }
+function parseDelimited(raw) {
+  const lines = String(raw || '').replace(/^\uFEFF/, '').trim().split(/\r?\n/).filter(l => l.trim());
+  return lines.map(line => {
+    const delim = line.includes('\t') ? '\t' : line.includes(';') ? ';' : line.includes(',') ? ',' : '';
+    let cols = [];
+    if (delim) {
+      let cur = '', inQ = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') { if (inQ && line[i + 1] === '"') { cur += '"'; i++; } else inQ = !inQ; }
+        else if (ch === delim && !inQ) { cols.push(cur.trim()); cur = ''; }
+        else cur += ch;
+      }
+      cols.push(cur.trim());
+    } else {
+      const sp = line.split(/\s+-\s+|\s+:\s+| - |:/); cols = sp.length >= 2 ? [sp[0].trim(), sp.slice(1).join(' - ').trim()] : [line.trim(), ''];
+    }
+    return cols[0] ? { term: cols[0], meaning: cols[1] || '', ipa: cols[2] || '', pos: cols[3] || '', example: cols[4] || '', note: cols[5] || '' } : null;
+  }).filter(Boolean);
+}
+
+// ==================== GLOBAL DELEGATED EVENTS ====================
+document.addEventListener('click', async (e) => {
+  if (!e.target.closest('.dropdown-wrap')) $('impFileMenu')?.classList.add('hidden');
+  const t = e.target.closest('[data-action]'); if (!t) return;
+  const act = t.dataset.action;
+
+  if (act === 'nav') { Sfx.pop(); setPage(t.dataset.page); }
+  else if (act === 'toggle-sfx') { data.muted = !data.muted; saveLocal(); renderChrome(); if (!data.muted) Sfx.pop(); }
+  else if (act === 'set-accent') { data.accent = t.dataset.accent; saveLocal(); renderChrome(); Sfx.pop(); }
+  else if (act === 'toggle-theme') { data.dark = !data.dark; saveLocal(); renderChrome(); Sfx.pop(); }
+  else if (act === 'open-account') openM('modalAccount');
+  else if (act === 'close-modal') closeM(t.dataset.modal);
+  else if (act === 'save-aikey') { data.aiKey = $('cfgAiKey').value.trim(); saveLocal(); toast('Đã lưu Gemini API Key!', 'ok'); }
+  else if (act === 'save-dispname') { data.displayName = $('accDispIn').value.trim(); persist(); toast('Đã cập nhật tên hiển thị!', 'ok'); }
+  else if (act === 'save-fb') {
+    const raw = $('cfgFbJson').value.trim();
+    try { JSON.parse(raw); data.fbJson = raw; saveLocal(); await initFirebase(raw); closeM('modalAccount'); toast('Đã kết nối máy chủ!', 'ok'); } catch { toast('JSON cấu hình không hợp lệ.', 'err'); }
+  }
+  else if (act === 'google-login') {
+    if (!auth || !fbMod) { toast('Mở "Cấu hình máy chủ (nâng cao)" để kết nối trước.', 'err'); return; }
+    try { await fbMod.signInWithPopup(auth, new fbMod.GoogleAuthProvider()); closeM('modalAccount'); toast('Đăng nhập thành công!', 'ok'); } catch { toast('Đăng nhập bị hủy.', 'err'); }
+  }
+  else if (act === 'email-login' || act === 'email-signup') {
+    if (!auth || !fbMod) { toast('Mở "Cấu hình máy chủ (nâng cao)" để kết nối trước.', 'err'); return; }
+    try {
+      const em = $('accEmailIn').value.trim(), pw = $('accPassIn').value;
+      if (act === 'email-login') await fbMod.signInWithEmailAndPassword(auth, em, pw);
+      else await fbMod.createUserWithEmailAndPassword(auth, em, pw);
+      closeM('modalAccount'); toast('Thành công!', 'ok');
+    } catch (err) { toast(err.message, 'err'); }
+  }
+  else if (act === 'sign-out') { if (auth && fbMod) await fbMod.signOut(auth); closeM('modalAccount'); toast('Đã đăng xuất.'); }
+
+  // Study Tab
+  else if (act === 'launch-study') { Sfx.pop(); launchStudy(t.dataset.mode); }
+  else if (act === 'start-srs') { Sfx.pop(); launchStudy('srs'); }
+  else if (act === 'start-quiz') { closeM('modalQuizPick'); launchStudy('quiz', t.dataset.sub); }
+  else if (act === 'start-special') { closeM('modalSpecialPick'); launchStudy(t.dataset.sub); }
+  else if (act === 'exit-session') { stopTimer(); $('studySession').classList.add('hidden'); $('studyHub').classList.remove('hidden'); renderStudyHub(); }
+  else if (act === 'replay-sess') { if (sess.comId) launchCommunityStudy(sess.comId); else launchStudy(sess.mode, sess.sub); }
+  else if (act === 'set-rate') { sess.rate = Number(t.dataset.r); AudioEng.speak(sess.words[sess.idx].term, sess.words[sess.idx]._ref, sess.rate); }
+  else if (act === 'flip-dir') { sess.dir = sess.dir === 'vi-en' ? 'en-vi' : 'vi-en'; $('btnDir').textContent = sess.dir === 'vi-en' ? 'VN → EN' : 'EN → VN'; uiTyping(sess.words[sess.idx]); }
+  else if (act === 'fc-flip') { sess.flipped = !sess.flipped; Sfx.flip(); $('fcInner')?.classList.toggle('flipped', sess.flipped); }
+  else if (act === 'fc-spk' || act === 'l-play') { const w = sess.words[sess.idx]; if (w) AudioEng.speak(w.term, w._ref || w, sess.rate); }
+  else if (act === 'fc-tog-type') { sess.showTypeCheck = !sess.showTypeCheck; uiFlashcard(sess.words[sess.idx]); }
+  else if (act === 'fc-prev') { if (sess.idx > 0) { sess.idx--; renderSession(); } }
+  else if (act === 'fc-next') { sess.idx++; renderSession(); }
+  else if (act === 'fc-rate') {
+    const q = Number(t.dataset.q), w = sess.words[sess.idx];
+    if (w?._ref) sm2(w._ref, q);
+    if (q >= 4) sOk(w, 2); else sWrong();
+    saveLocal(); sess.idx++; renderSession();
+  }
+  else if (act === 'quiz-pick') {
+    if (sess.done) return; sess.done = true; const q = sess.words[sess.idx], ok = t.dataset.id === q.id;
+    if (ok) { if (q._ref) sm2(q._ref, 4); sOk(q, 3); } else { if (q._ref) sm2(q._ref, 1); sWrong(); $('qCard')?.classList.add('shake'); }
+    document.querySelectorAll('.quiz-opt').forEach(x => { if (x.dataset.id === q.id) x.classList.add('ok'); else if (x === t && !ok) x.classList.add('err'); });
+    const exp = $('qExp'); if (exp && (q.example || q.note)) { exp.classList.remove('hidden'); exp.textContent = q.example || q.note; }
+    saveLocal(); setTimeout(() => { sess.idx++; renderSession(); }, 700);
+  }
+  else if (act === 'match-l' || act === 'match-r') {
+    Sfx.pop(); const side = act === 'match-l' ? 'mL' : 'mR';
+    document.querySelectorAll(act === 'match-l' ? '.ml' : '.mr').forEach(x => x.classList.remove('sel'));
+    t.classList.add('sel'); sess[side] = t.dataset.id;
+    if (sess.mL && sess.mR) {
+      const lb = document.querySelector(`.ml[data-id="${sess.mL}"]`), rb = document.querySelector(`.mr[data-id="${sess.mR}"]`);
+      if (sess.mL === sess.mR) {
+        Sfx.chime(); lb.classList.add('done'); rb.classList.add('done'); sess.mDone[sess.mL] = true; sess.ok++; sess.xp += 2;
+        if (Object.keys(sess.mDone).length >= Math.min(6, sess.words.length)) { stopTimer(); sess.idx = sess.words.length; setTimeout(renderSession, 350); }
+      } else {
+        Sfx.wrong(); sess.hearts--; $('mHearts').textContent = Array.from({ length: 5 }, (_, i) => i < sess.hearts ? '❤️' : '🤍').join('');
+        lb.classList.add('err', 'shake'); rb.classList.add('err', 'shake');
+        setTimeout(() => { lb.classList.remove('err', 'shake', 'sel'); rb.classList.remove('err', 'shake', 'sel'); }, 300);
+        if (sess.hearts <= 0) { stopTimer(); Sfx.defeat(); sess.idx = sess.words.length; setTimeout(renderSession, 450); }
+      }
+      sess.mL = null; sess.mR = null;
+    }
+  }
+  else if (act === 't-hint' || act === 'l-hint') { const hw = sess.words[sess.idx], tg = (act === 't-hint' && sess.dir === 'en-vi') ? hw.meaning : hw.term; sess.hint = Math.min(sess.hint + 1, tg.length); $(act === 't-hint' ? 'tHint' : 'lHint').textContent = tg.slice(0, sess.hint) + '_'.repeat(Math.max(0, tg.length - sess.hint)); }
+  else if (act === 'do-mic') {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return;
+    const rec = new SR(); rec.lang = data.accent === 'UK' ? 'en-GB' : 'en-US'; $('micOut').textContent = 'Đang nghe...';
+    rec.onresult = (ev) => { const sp = ev.results[0][0].transcript.trim(), tw = sess.words[sess.idx], hit = sp.toLowerCase().includes(tw.term.toLowerCase()); if (hit) sOk(tw, 3); else sWrong(); $('micOut').textContent = `${hit ? '✓ Chuẩn!' : 'Thử lại!'} Bạn đọc: "${sp}"`; };
+    rec.start();
+  }
+  else if (act === 'grade-trans' || act === 'grade-sent') {
+    const gw = sess.words[sess.idx], isTr = act === 'grade-trans', ans = $(isTr ? 'aiTrIn' : 'aiSeIn').value.trim(); if (!ans) return;
+    const out = $(isTr ? 'aiTrOut' : 'aiSeOut'); out.classList.remove('hidden'); out.textContent = 'Đang chấm...';
+    try {
+      const r = await AiEng.call([{ text: `${isTr ? `Grade translation VI:"${t.dataset.vi}" EN:"${ans}" Target:"${gw.term}"` : `Grade English sentence using "${gw.term}": "${ans}"`} out of 10. Return ONLY JSON: {"score":0,"feedback":"Vietnamese","better":"sentence"}` }], true);
+      if ((r.score || 0) >= 7) sOk(gw, 4); else sWrong();
+      out.innerHTML = `<strong>Điểm: ${esc(r.score)}/10</strong><p style="margin:6px 0;">${esc(r.feedback)}</p><p style="margin:0;color:var(--green-ink);"><strong>Gợi ý:</strong> ${esc(r.better)}</p>`;
+    } catch (err) { out.textContent = err.message; }
+  }
+
+  // Tier 1-3: Folders / Decks / Words
+  else if (act === 'open-folder-modal' || act === 'edit-active-folder') {
+    ui.editFolderId = act === 'edit-active-folder' ? ui.activeFolderId : null;
+    const f = ui.editFolderId ? getFolder(ui.editFolderId) : null;
+    $('mfTitle').textContent = f ? 'Chỉnh sửa thư mục' : '+ Tạo thư mục mới';
+    $('mfName').value = f?.name || ''; $('mfDesc').value = f?.desc || ''; ui.mfIcon = f?.icon || 'folder';
+    $('mfIconGrid').innerHTML = PICK_ICONS.map(n => `<button type="button" class="ip-btn ${n === ui.mfIcon ? 'active' : ''}" data-action="pick-mf-ic" data-n="${n}">${icon(n, 20)}</button>`).join('');
+    openM('modalFolder');
+  }
+  else if (act === 'pick-mf-ic') { ui.mfIcon = t.dataset.n; document.querySelectorAll('#mfIconGrid .ip-btn').forEach(b => b.classList.toggle('active', b.dataset.n === ui.mfIcon)); }
+  else if (act === 'save-folder') {
+    const nm = $('mfName').value.trim(); if (!nm) { toast('Nhập tên thư mục!', 'err'); return; }
+    if (ui.editFolderId) { const f = getFolder(ui.editFolderId); if (f) Object.assign(f, { name: nm, desc: $('mfDesc').value.trim(), icon: ui.mfIcon }); }
+    else data.folders.push({ id: uid('f'), name: nm, desc: $('mfDesc').value.trim(), icon: ui.mfIcon });
+    closeM('modalFolder'); Sfx.pop(); persist(); toast('Đã lưu thư mục!', 'ok');
+  }
+  else if (act === 'open-folder') { ui.activeFolderId = t.dataset.id; showTier('decks'); renderFolderDecks(); }
+  else if (act === 'back-to-folders') { showTier('folders'); renderFolders(); }
+  else if (act === 'del-active-folder') {
+    const f = getFolder(ui.activeFolderId); if (!f) return;
+    const removedDecks = data.decks.filter(d => d.folderId === f.id);
+    data.folders = data.folders.filter(x => x.id !== f.id); data.decks = data.decks.filter(d => d.folderId !== f.id);
+    showTier('folders'); persist();
+    toast(`Đã xóa "${f.name}"`, 'err', () => { data.folders.push(f); data.decks.push(...removedDecks); persist(); });
+  }
+  else if (act === 'open-deck-modal' || act === 'edit-active-deck') {
+    ui.editDeckId = act === 'edit-active-deck' ? ui.activeDeckId : null;
+    const d = ui.editDeckId ? getDeck(ui.editDeckId) : null;
+    $('mdTitle').textContent = d ? 'Chỉnh sửa bộ từ' : '+ Tạo bộ từ mới';
+    $('mdName').value = d?.name || ''; ui.mdIcon = d?.icon || 'book';
+    $('mdIconGrid').innerHTML = PICK_ICONS.map(n => `<button type="button" class="ip-btn ${n === ui.mdIcon ? 'active' : ''}" data-action="pick-md-ic" data-n="${n}">${icon(n, 20)}</button>`).join('');
+    openM('modalDeck');
+  }
+  else if (act === 'pick-md-ic') { ui.mdIcon = t.dataset.n; document.querySelectorAll('#mdIconGrid .ip-btn').forEach(b => b.classList.toggle('active', b.dataset.n === ui.mdIcon)); }
+  else if (act === 'save-deck') {
+    const nm = $('mdName').value.trim(); if (!nm) { toast('Nhập tên bộ từ!', 'err'); return; }
+    if (ui.editDeckId) { const d = getDeck(ui.editDeckId); if (d) Object.assign(d, { name: nm, icon: ui.mdIcon }); }
+    else data.decks.push({ id: uid('d'), folderId: ui.activeFolderId, name: nm, icon: ui.mdIcon, words: [] });
+    closeM('modalDeck'); Sfx.pop(); persist(); toast('Đã lưu bộ từ!', 'ok');
+  }
+  else if (act === 'open-deck') { ui.activeDeckId = t.dataset.id; showTier('detail'); renderDeckDetail(); }
+  else if (act === 'quick-study-deck') { e.stopPropagation(); launchStudy('flashcard', null, t.dataset.id); }
+  else if (act === 'study-this-deck') { launchStudy('flashcard', null, ui.activeDeckId); }
+  else if (act === 'dd-launch') { launchStudy(t.dataset.mode, null, ui.activeDeckId); }
+  else if (act === 'back-to-decks') { showTier('decks'); renderFolderDecks(); }
+  else if (act === 'del-active-deck') {
+    const d = getDeck(ui.activeDeckId); if (!d) return;
+    data.decks = data.decks.filter(x => x.id !== d.id); showTier('decks'); persist();
+    toast(`Đã xóa "${d.name}"`, 'err', () => { data.decks.push(d); persist(); });
+  }
+  else if (act === 'set-dd-filter') { ui.ddFilter = t.dataset.f; renderDeckDetail(); }
+  else if (act === 'play-w') { const w = getDeck(ui.activeDeckId)?.words.find(x => x.id === t.dataset.id); if (w) AudioEng.speak(w.term, w); }
+  else if (act === 'tog-m') { const w = getDeck(ui.activeDeckId)?.words.find(x => x.id === t.dataset.id); if (w) { w.mastered = !w.mastered; persist(); } }
+  else if (act === 'del-w') {
+    const d = getDeck(ui.activeDeckId), w = d?.words.find(x => x.id === t.dataset.id); if (!w) return;
+    d.words = d.words.filter(x => x.id !== w.id); persist();
+    toast(`Đã xóa "${w.term}"`, 'err', () => { d.words.unshift(w); persist(); });
+  }
+  else if (act === 'qa-ai-fill') {
+    const term = $('qaTerm').value.trim(); if (!term) { toast('Nhập từ tiếng Anh trước.', 'err'); return; }
+    const b = $('qaAiBtn'); b.disabled = true; b.textContent = '⏳...';
+    try {
+      const r = await AiEng.enrichOne(term);
+      $('qaMeaning').value = r.meaning || '';
+      toast(`✨ Đã điền nghĩa & sẵn sàng thêm "${term}"!`, 'ok');
+    } catch (err) { toast(err.message, 'err'); }
+    b.disabled = false; b.textContent = '✨ AI tự điền';
+  }
+
+  // Import Modal
+  else if (act === 'open-import-modal') {
+    ensureActiveDeckForModal('impTargetDeck');
+    ui.exRows = Array.from({ length: 5 }, () => ({ term: '', ipa: '', meaning: '', pos: '', example: '', note: '' }));
+    $('impPasteBox').classList.add('hidden'); $('impGuideBox').classList.add('hidden'); $('impFileMenu').classList.add('hidden');
+    renderExRows(); openM('modalImport');
+  }
+  else if (act === 'imp-new-deck' || act === 'ai-new-deck') {
+    const nm = prompt('Tên bộ từ mới:'); if (!nm?.trim()) return;
+    const fid = ui.activeFolderId || data.folders[0]?.id || (data.folders.push({ id: uid('f'), name: 'Thư mục chung', desc: '', icon: 'folder' }), data.folders[0].id);
+    const nd = { id: uid('d'), folderId: fid, name: nm.trim(), icon: 'book', words: [] };
+    data.decks.push(nd); ui.activeDeckId = nd.id; persist();
+    ensureActiveDeckForModal(act === 'imp-new-deck' ? 'impTargetDeck' : 'aiTargetDeck');
+  }
+  else if (act === 'toggle-imp-menu') $('impFileMenu').classList.toggle('hidden');
+  else if (act === 'toggle-imp-paste') { $('impFileMenu').classList.add('hidden'); $('impPasteBox').classList.toggle('hidden'); }
+  else if (act === 'toggle-imp-guide') $('impGuideBox').classList.toggle('hidden');
+  else if (act === 'ex-add') { for (let i = 0; i < Number(t.dataset.n || 1); i++) ui.exRows.push({ term: '', ipa: '', meaning: '', pos: '', example: '', note: '' }); renderExRows(); }
+  else if (act === 'ex-del') { ui.exRows.splice(Number(t.dataset.i), 1); if (!ui.exRows.length) ui.exRows.push({ term: '', ipa: '', meaning: '', pos: '', example: '', note: '' }); renderExRows(); }
+  else if (act === 'ex-ai-row') {
+    const i = Number(t.dataset.i), r = ui.exRows[i]; if (!r?.term.trim()) { toast('Nhập từ tiếng Anh trước.', 'err'); return; }
+    t.textContent = '⏳';
+    try {
+      const info = await AiEng.enrichOne(r.term);
+      r.ipa = r.ipa || info.ipa || ''; r.meaning = r.meaning || info.meaning || ''; r.pos = r.pos || info.pos || ''; r.example = r.example || info.example || ''; r.note = r.note || info.note || '';
+      renderExRows(); Sfx.pop();
+    } catch (err) { toast(err.message, 'err'); t.textContent = '✨'; }
+  }
+  else if (act === 'batch-ai-fill') {
+    const need = ui.exRows.map((r, i) => ({ r, i })).filter(x => x.r.term.trim() && (!x.r.meaning.trim() || !x.r.ipa.trim()));
+    if (!need.length) { toast('Không có dòng nào cần điền thêm.', ''); return; }
+    const b = $('btnBatchAi'); b.disabled = true; b.textContent = '⏳ AI đang điền...';
+    try {
+      const res = await AiEng.enrichBatch(need.map(x => x.r.term));
+      need.forEach((x, idx) => { const g = res[idx] || {}; x.r.ipa = x.r.ipa || g.ipa || ''; x.r.meaning = x.r.meaning || g.meaning || ''; x.r.pos = x.r.pos || g.pos || ''; x.r.example = x.r.example || g.example || ''; x.r.note = x.r.note || g.note || ''; });
+      renderExRows(); Sfx.correct(2); toast(`✨ Đã tự điền ${need.length} dòng!`, 'ok');
+    } catch (err) { toast(err.message, 'err'); }
+    b.disabled = false; b.textContent = '✨ AI tự điền ô trống';
+  }
+  else if (act === 'parse-paste-to-table') {
+    const rows = parseDelimited($('impPasteArea').value); if (!rows.length) { toast('Chưa có dữ liệu hợp lệ.', 'err'); return; }
+    ui.exRows = rows; $('impPasteBox').classList.add('hidden'); renderExRows();
+    if (t.dataset.ai === '1') { const b = $('btnBatchAi'); b.click(); }
+  }
+  else if (act === 'ex-save') {
+    const did = $('impTargetDeck').value, d = getDeck(did), val = ui.exRows.filter(r => r.term.trim() && r.meaning.trim());
+    if (!d || !val.length) { toast('Cần ít nhất 1 dòng đủ TỪ VỰNG và NGHĨA.', 'err'); return; }
+    const sp = Number($('impSplit').value || 0);
+    if (sp > 0 && val.length > sp) {
+      for (let i = 0; i < val.length; i += sp) {
+        data.decks.push({ id: uid('d'), folderId: d.folderId, name: `${d.name} - Phần ${Math.floor(i/sp)+1}`, icon: 'book', words: val.slice(i, i + sp).map(r => ({ ...r, id: uid('w'), mastered: false, ts: Date.now() })) });
+      }
+    } else d.words.unshift(...val.map(r => ({ ...r, id: uid('w'), mastered: false, ts: Date.now() })));
+    closeM('modalImport'); Sfx.correct(2); persist(); toast(`Đã lưu ${val.length} từ!`, 'ok');
+  }
+
+  // AI Generator Modal
+  else if (act === 'open-ai-modal') {
+    ensureActiveDeckForModal('aiTargetDeck');
+    ui.aiFile = null; ui.aiPreview = []; $('aiStep1').classList.remove('hidden'); $('aiStep2').classList.add('hidden'); $('aiFileChip').classList.add('hidden');
+    openM('modalAi');
+  }
+  else if (act === 'set-ai-tab') { ui.aiTab = t.dataset.t; document.querySelectorAll('.ai-tab').forEach(b => b.className = `btn btn-sm ai-tab ${b.dataset.t === ui.aiTab ? 'btn-green' : 'btn-soft'}`); $('aiPaneTopic').classList.toggle('hidden', ui.aiTab !== 'topic'); $('aiPaneReading').classList.toggle('hidden', ui.aiTab !== 'reading'); $('aiPaneFile').classList.toggle('hidden', ui.aiTab !== 'file'); }
+  else if (act === 'clear-ai-file') { ui.aiFile = null; $('aiFileChip').classList.add('hidden'); $('aiFileIn').value = ''; }
+  else if (act === 'ai-back') { $('aiStep2').classList.add('hidden'); $('aiStep1').classList.remove('hidden'); }
+  else if (act === 'ai-chk-all') { const v = t.dataset.v === '1'; ui.aiPreview.forEach(w => w.checked = v); document.querySelectorAll('#aiRevTbody input[type="checkbox"]').forEach(c => c.checked = v); $('btnSaveAi').textContent = `Lưu ${ui.aiPreview.filter(x => x.checked).length} từ đã chọn`; }
+  else if (act === 'run-ai') {
+    const btn = $('btnRunAi'); btn.disabled = true; btn.innerHTML = '<span class="spin">⏳</span> Đang tạo từ vựng...';
+    try {
+      let parts = [];
+      if (ui.aiTab === 'topic') {
+        const tp = $('aiTopic').value.trim(); if (!tp) throw new Error('Nhập chủ đề trước.');
+        parts = [{ text: `Generate ${$('aiCount').value} English vocab words about "${tp}" level ${$('aiLevel').value} context "${$('aiContext').value}" for Vietnamese learners. Return ONLY JSON array [{"term":"","ipa":"/.../","meaning":"Vietnamese","pos":"","example":"","note":""}]` }];
+      } else if (ui.aiTab === 'reading') {
+        const tx = $('aiReading').value.trim(); if (!tx) throw new Error('Dán đoạn văn tiếng Anh trước.');
+        parts = [{ text: `Extract key English vocab words from this text for Vietnamese learners. Return ONLY JSON array [{"term":"","ipa":"/.../","meaning":"Vietnamese","pos":"","example":"","note":""}]\n${tx}` }];
+      } else {
+        if (!ui.aiFile) throw new Error('Chọn ảnh hoặc file trước.');
+        parts = ui.aiFile.kind === 'inline'
+          ? [{ text: 'Extract English vocab words from this image/PDF for Vietnamese learners. Return ONLY JSON array [{"term":"","ipa":"/.../","meaning":"Vietnamese","pos":"","example":"","note":""}]' }, { inlineData: { mimeType: ui.aiFile.mime, data: ui.aiFile.data } }]
+          : [{ text: `Extract English vocab words from this text as JSON array [{"term":"","ipa":"/.../","meaning":"Vietnamese","pos":"","example":"","note":""}]\n${ui.aiFile.data}` }];
+      }
+      const res = await AiEng.call(parts, true); if (!Array.isArray(res) || !res.length) throw new Error('AI không trả về từ nào.');
+      ui.aiPreview = res.map(w => ({ ...w, checked: true }));
+      $('aiStep1').classList.add('hidden'); $('aiStep2').classList.remove('hidden');
+      $('aiRevTbody').innerHTML = ui.aiPreview.map((w, i) => `<tr><td style="text-align:center;"><input type="checkbox" checked data-ap="${i}" style="width:18px;height:18px;accent-color:#16a34a;"></td><td><input class="cell-in ai-ed" data-i="${i}" data-f="term" value="${esc(w.term)}"></td><td><input class="cell-in ai-ed" style="font-family:monospace;" data-i="${i}" data-f="ipa" value="${esc(w.ipa || '')}"></td><td><input class="cell-in ai-ed" data-i="${i}" data-f="meaning" value="${esc(w.meaning || '')}"></td><td><input class="cell-in ai-ed" data-i="${i}" data-f="pos" value="${esc(w.pos || '')}"></td></tr>`).join('');
+      $('btnSaveAi').textContent = `Lưu ${ui.aiPreview.length} từ đã chọn`; Sfx.correct(2);
+    } catch (err) { toast(err.message, 'err'); Sfx.wrong(); }
+    btn.disabled = false; btn.textContent = '⚡ Tạo từ vựng với AI';
+  }
+  else if (act === 'save-ai') {
+    const d = getDeck($('aiTargetDeck').value), chosen = ui.aiPreview.filter(x => x.checked && x.term);
+    if (!d || !chosen.length) return;
+    d.words.unshift(...chosen.map(w => ({ id: uid('w'), term: w.term, ipa: w.ipa || '', meaning: w.meaning || '', pos: w.pos || '', example: w.example || '', note: w.note || '', mastered: false, ts: Date.now() })));
+    closeM('modalAi'); Sfx.victory(); confetti(); persist(); toast(`Đã lưu ${chosen.length} từ AI!`, 'ok');
+  }
+
+  // PvP Arena
+  else if (act === 'create-room' && db && user && fbMod) {
+    const dk = getDeck($('rmDeck').value); if (!dk || dk.words.length < 4) { toast('Bộ từ cần ít nhất 4 từ để thi đấu.', 'err'); return; }
+    const count = Number($('rmCount').value), code = Math.random().toString(36).slice(2, 8).toUpperCase();
+    const qs = Array.from({ length: count }, () => {
+      const w = dk.words[Math.floor(Math.random() * dk.words.length)];
+      const opts = [w.meaning, ...dk.words.filter(x => x.id !== w.id).sort(() => Math.random() - 0.5).slice(0, 3).map(x => x.meaning)].sort(() => Math.random() - 0.5);
+      return { term: w.term, opts, ans: opts.indexOf(w.meaning) };
+    });
+    const roomId = uid('room');
+    await fbMod.setDoc(fbMod.doc(db, 'match_rooms', roomId), { code, deckName: dk.name, count, status: 'waiting', hostUid: user.uid, hostName: data.displayName || user.displayName || 'Chủ phòng', guestUid: '', guestName: '', questions: qs, scores: { [user.uid]: 0 }, progress: { [user.uid]: 0 }, createdAt: Date.now() });
+    joinRoomListener(roomId);
+  }
+  else if (act === 'join-room' && db && user && fbMod) {
+    await fbMod.updateDoc(fbMod.doc(db, 'match_rooms', t.dataset.id), { guestUid: user.uid, guestName: data.displayName || user.displayName || 'Khách', [`scores.${user.uid}`]: 0, [`progress.${user.uid}`]: 0 });
+    joinRoomListener(t.dataset.id);
+  }
+  else if (act === 'join-by-code' && db && user && fbMod) {
+    const found = liveRooms.find(r => r.code === $('joinCode').value.trim().toUpperCase());
+    if (!found) { toast('Không tìm thấy phòng với mã này.', 'err'); return; }
+    await fbMod.updateDoc(fbMod.doc(db, 'match_rooms', found.id), { guestUid: user.uid, guestName: data.displayName || user.displayName || 'Khách', [`scores.${user.uid}`]: 0, [`progress.${user.uid}`]: 0 });
+    joinRoomListener(found.id);
+  }
+  else if (act === 'start-pvp' && activeRoom && fbMod) await fbMod.updateDoc(fbMod.doc(db, 'match_rooms', activeRoom.id), { status: 'playing' });
+  else if (act === 'pvp-ans' && activeRoom && fbMod) {
+    const myIdx = activeRoom.progress?.[user.uid] || 0, q = activeRoom.questions[myIdx], ok = Number(t.dataset.i) === q.ans;
+    if (ok) Sfx.correct(2); else Sfx.wrong();
+    const ns = (activeRoom.scores?.[user.uid] || 0) + (ok ? 1 : 0), np = myIdx + 1;
+    await fbMod.updateDoc(fbMod.doc(db, 'match_rooms', activeRoom.id), { [`scores.${user.uid}`]: ns, [`progress.${user.uid}`]: np });
+    if (np >= activeRoom.questions.length) { const op = activeRoom.hostUid === user.uid ? activeRoom.guestUid : activeRoom.hostUid; addXp(20, ns > (activeRoom.scores?.[op] || 0)); persist(); }
+  }
+  else if (act === 'leave-room') {
+    if (activeRoom && activeRoom.hostUid === user.uid && activeRoom.status === 'waiting' && db && fbMod) await fbMod.deleteDoc(fbMod.doc(db, 'match_rooms', activeRoom.id));
+    if (unsubActiveRoom) { unsubActiveRoom(); unsubActiveRoom = null; }
+    activeRoom = null; renderArena();
+  }
+
+  // Ranking & Community
+  else if (act === 'set-rk') { ui.rankKey = t.dataset.k; renderRank(); }
+  else if (act === 'refresh-rank') { renderRank(); toast('Đã làm mới bảng xếp hạng!'); }
+  else if (act === 'com-refresh') { await loadCommunityDecks(true); toast('Đã làm mới Cộng đồng!'); }
+  else if (act === 'com-study') { closeM('modalComDetail'); launchCommunityStudy(ui.activeComId); }
+  else if (act === 'com-quick-study') { launchCommunityStudy(t.dataset.id); }
+  else if (act === 'open-pub-modal') {
+    if (!data.decks.length) { toast('Bạn chưa có bộ từ nào để chia sẻ.', 'err'); return; }
+    $('pubDeck').innerHTML = data.decks.map(d => `<option value="${esc(d.id)}">${esc(d.name)} (${d.words.length} từ)</option>`).join('');
+    const dk = getDeck($('pubDeck').value), ex = dk?.comId ? getComList().find(c => c.id === dk.comId) : null;
+    $('pubDesc').value = ex?.desc || '';
+    $('pubOfficialWrap').classList.toggle('hidden', !isAdminUser());
+    $('pubIsOfficial').checked = !!ex?.isOfficial;
+    $('pubSeries').value = ex?.series || '';
+    $('pubOrder').value = ex?.order || '';
+    openM('modalPublish');
+  }
+  else if (act === 'confirm-pub') {
+    const dk = getDeck($('pubDeck').value); if (!dk) return;
+    if (db && user && dk.words.length > 100) { toast('Mỗi bộ từ tối đa 100 từ khi đăng online. Hãy chia nhỏ 50–100 từ/bộ.', 'err'); return; }
+    const cid = dk.comId || uid('com'), list = getComList(), ex = list.find(c => c.id === cid);
+    const official = isAdminUser() && $('pubIsOfficial').checked;
+    const payload = {
+      id: cid, name: dk.name, desc: $('pubDesc').value.trim(),
+      isOfficial: official,
+      series: official ? $('pubSeries').value.trim() : '',
+      order: official ? (Number($('pubOrder').value) || 0) : 0,
+      authorUid: user?.uid || 'local',
+      authorName: official ? 'LuyệnTừ Official' : (data.displayName || user?.displayName || 'Học viên'),
+      version: ex ? (ex.version || 1) + 1 : 1, updatedAt: Date.now(),
+      likes: ex?.likes || 0, saves: ex?.saves || 0,
+      comments: ex?.comments || [], suggestions: ex?.suggestions || [],
+      words: dk.words.map((w, idx) => ({ id: w.id || `${cid}_${idx + 1}`, term: w.term, meaning: w.meaning, ipa: w.ipa || '', pos: w.pos || '', example: w.example || '' }))
+    };
+    if (db && user && fbMod) {
+      if (new Blob([JSON.stringify(payload)]).size > 900 * 1024) { toast('Bộ từ vượt quá 900 KB. Hãy chia nhỏ hơn.', 'err'); return; }
+      await fbMod.setDoc(fbMod.doc(db, 'community_decks', cid), payload);
+      clearComCache();
+      await loadCommunityDecks(true);
+    } else {
+      data.communityLocal = [payload, ...(data.communityLocal || []).filter(x => x.id !== cid)];
+    }
+    dk.comId = cid; closeM('modalPublish'); persist(); toast('Đã chia sẻ lên Cộng đồng!', 'ok');
+  }
+  else if (act === 'open-com') openComDetail(t.dataset.id);
+  else if (act === 'com-like') {
+    if (db && !user) { toast('Vui lòng đăng nhập để thực hiện thao tác này.', 'err'); return; }
+    const c = getComList().find(x => x.id === ui.activeComId); if (!c) return;
+    if (db && user && fbMod) {
+      await fbMod.updateDoc(fbMod.doc(db, 'community_decks', c.id), { likes: (c.likes || 0) + 1 });
+      clearComCache(); await loadCommunityDecks(true); openComDetail(c.id);
+    } else { c.likes = (c.likes || 0) + 1; persist(); openComDetail(c.id); }
+  }
+  else if (act === 'com-save') {
+    const c = getComList().find(x => x.id === ui.activeComId); if (!c) return;
+    let fid = $('cdTargetFolder').value;
+    if (fid === '__new__') { const nf = { id: uid('f'), name: 'Cộng đồng', desc: '', icon: 'globe' }; data.folders.push(nf); fid = nf.id; }
+    const ex = data.decks.find(d => d.comId === c.id);
+    if (ex) {
+      let added = 0; c.words.forEach(cw => { if (!ex.words.some(lw => lw.term.toLowerCase() === cw.term.toLowerCase())) { ex.words.push({ ...cw, id: uid('w'), mastered: false, ts: Date.now() }); added++; } });
+      toast(`Đã cập nhật +${added} từ mới (giữ nguyên tiến độ SRS)!`, 'ok');
+    } else {
+      data.decks.push({ id: uid('d'), folderId: fid, name: c.name, icon: 'globe', comId: c.id, words: c.words.map(w => ({ ...w, id: uid('w'), mastered: false, ts: Date.now() })) });
+      if (db && user && fbMod) { await fbMod.updateDoc(fbMod.doc(db, 'community_decks', c.id), { saves: (c.saves || 0) + 1 }); clearComCache(); }
+      else c.saves = (c.saves || 0) + 1;
+      toast('Đã lưu bộ từ!', 'ok');
+    }
+    closeM('modalComDetail'); persist();
+  }
+  else if (act === 'approve-sug') {
+    const c = getComList().find(x => x.id === ui.activeComId); if (!c) return;
+    const sugs = [...(c.suggestions || [])], sg = sugs.splice(Number(t.dataset.i), 1)[0]; if (!sg) return;
+    if (db && user && fbMod) {
+      await fbMod.updateDoc(fbMod.doc(db, 'community_decks', c.id), { words: [...(c.words || []), { id: uid('w'), term: sg.term, meaning: sg.meaning }], suggestions: sugs, version: (c.version || 1) + 1 });
+      clearComCache(); await loadCommunityDecks(true); openComDetail(c.id);
+    } else { c.words.push({ id: uid('w'), term: sg.term, meaning: sg.meaning }); c.suggestions = sugs; c.version = (c.version || 1) + 1; persist(); openComDetail(c.id); }
+    toast('Đã duyệt từ mới!', 'ok');
+  }
+});
+
+// ==================== FORM & INPUT LISTENERS ====================
+['stDeck', 'stFilter', 'stOrder', 'stLimit'].forEach(id => $(id).addEventListener('change', renderStudyHub));
+$('ddSearch').addEventListener('input', renderDeckDetail);
+$('comSearch').addEventListener('input', renderCommunity);
+$('comSort').addEventListener('change', renderCommunity);
+
+$('quickAddForm').addEventListener('submit', async (e) => {
+  e.preventDefault(); const d = getDeck(ui.activeDeckId); if (!d) return;
+  const term = $('qaTerm').value.trim(); let meaning = $('qaMeaning').value.trim();
+  if (!term) { toast('Nhập từ tiếng Anh trước.', 'err'); return; }
+  let extra = { ipa: '', pos: '', example: '', note: '' };
+  if (!meaning) {
+    try { const r = await AiEng.enrichOne(term); meaning = r.meaning || term; extra = r; } catch { meaning = '(Chưa có nghĩa)'; }
+  }
+  const nw = { id: uid('w'), term, meaning, ipa: extra.ipa || '', pos: extra.pos || '', example: extra.example || '', note: extra.note || '', mastered: false, ts: Date.now() };
+  d.words.unshift(nw); $('qaTerm').value = ''; $('qaMeaning').value = ''; $('qaTerm').focus(); Sfx.pop(); persist();
+  const info = await AudioEng.fetchDict(term);
+  if (info) { nw.ipa = nw.ipa || info.ipa; nw.pos = nw.pos || info.pos; nw.us = info.us; nw.uk = info.uk; persist(); }
+});
+
+$('ddTbody').addEventListener('change', (e) => {
+  if (!e.target.dataset.wid) return;
+  const w = getDeck(ui.activeDeckId)?.words.find(x => x.id === e.target.dataset.wid);
+  if (w) { w[e.target.dataset.wf] = e.target.value.trim(); persist(); }
+});
+$('impFileIn').addEventListener('change', (e) => {
+  const f = e.target.files[0]; if (!f) return; $('impFileMenu').classList.add('hidden');
+  const r = new FileReader(); r.onload = () => { ui.exRows = parseDelimited(r.result); renderExRows(); toast(`Đã nạp ${ui.exRows.length} dòng từ file ${f.name}`, 'ok'); }; r.readAsText(f, 'UTF-8'); e.target.value = '';
+});
+$('exTbody').addEventListener('input', (e) => { if (e.target.classList.contains('ex-in')) { ui.exRows[Number(e.target.dataset.i)][e.target.dataset.f] = e.target.value; updateExCount(); } });
+$('exTbody').addEventListener('blur', async (e) => {
+  if (!e.target.classList.contains('ex-in') || e.target.dataset.f !== 'term') return;
+  const r = ui.exRows[Number(e.target.dataset.i)];
+  if (r && r.term.trim() && !r.ipa.trim()) { const info = await AudioEng.fetchDict(r.term); if (info?.ipa) { r.ipa = info.ipa; r.pos = r.pos || info.pos; renderExRows(); } }
+}, true);
+$('exTbody').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.classList.contains('ex-in') && e.target.dataset.last === '1') { e.preventDefault(); ui.exRows.push({ term: '', ipa: '', meaning: '', pos: '', example: '', note: '' }); renderExRows(); } });
+
+$('aiFileIn').addEventListener('change', (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  $('aiFileName').textContent = f.name; $('aiFileChip').classList.remove('hidden'); $('aiImgThumb').classList.add('hidden');
+  if (f.type.startsWith('image/')) { const r = new FileReader(); r.onload = () => { ui.aiFile = { kind: 'inline', mime: f.type, data: r.result.split(',')[1] }; $('aiImgThumb').src = r.result; $('aiImgThumb').classList.remove('hidden'); }; r.readAsDataURL(f); }
+  else if (/\.pdf$/i.test(f.name)) { const r = new FileReader(); r.onload = () => { ui.aiFile = { kind: 'inline', mime: 'application/pdf', data: r.result.split(',')[1] }; }; r.readAsDataURL(f); }
+  else { const r = new FileReader(); r.onload = () => { ui.aiFile = { kind: 'text', data: String(r.result || '').slice(0, 12000) }; }; r.readAsText(f, 'UTF-8'); }
+});
+$('aiRevTbody').addEventListener('change', (e) => {
+  if (e.target.dataset.ap !== undefined) { ui.aiPreview[Number(e.target.dataset.ap)].checked = e.target.checked; $('btnSaveAi').textContent = `Lưu ${ui.aiPreview.filter(x => x.checked).length} từ đã chọn`; }
+  else if (e.target.classList.contains('ai-ed')) ui.aiPreview[Number(e.target.dataset.i)][e.target.dataset.f] = e.target.value;
+});
+document.addEventListener('paste', (e) => {
+  if ($('modalAi').classList.contains('hidden')) return;
+  const it = [...(e.clipboardData?.items || [])].find(i => i.type.startsWith('image/')); if (!it) return;
+  const f = it.getAsFile(), r = new FileReader();
+  r.onload = () => { ui.aiFile = { kind: 'inline', mime: f.type, data: r.result.split(',')[1] }; $('aiFileName').textContent = 'Ảnh dán từ Clipboard'; $('aiImgThumb').src = r.result; $('aiImgThumb').classList.remove('hidden'); $('aiFileChip').classList.remove('hidden'); };
+  r.readAsDataURL(f);
+});
+
+document.addEventListener('submit', async (e) => {
+  if (e.target.id === 'fcTypeForm') {
+    e.preventDefault(); const w = sess.words[sess.idx], val = $('fcTypeIn').value.trim();
+    if (val.toLowerCase() === w.term.toLowerCase()) { sOk(w, 2); toast('✓ Chính xác!', 'ok'); } else { sWrong(); toast(`✕ Đáp án đúng: ${w.term}`, 'err'); }
+  } else if (e.target.id === 'tForm' || e.target.id === 'lForm') {
+    e.preventDefault(); const isL = e.target.id === 'lForm';
+    if (sess.done) { sess.idx++; renderSession(); return; }
+    const val = $(isL ? 'lIn' : 'tIn').value.trim(); if (!val) return;
+    sess.done = true; const w = sess.words[sess.idx], tgt = (!isL && sess.dir === 'en-vi') ? w.meaning : w.term;
+    const ok = val.toLowerCase() === String(tgt || '').toLowerCase();
+    if (ok) { if (w._ref) sm2(w._ref, 4); sOk(w, isL ? 3 : 2); } else { if (w._ref) sm2(w._ref, 1); sWrong(); $(isL ? 'lCard' : 'tCard')?.classList.add('shake'); }
+    const fb = $(isL ? 'lFb' : 'tFb'); fb.classList.remove('hidden'); fb.style.background = ok ? 'var(--green-soft)' : 'var(--rose-soft)'; fb.style.color = ok ? 'var(--green-ink)' : 'var(--rose-ink)';
+    fb.textContent = ok ? `✓ Chính xác! (${w.term} — ${w.meaning})` : `✕ Đáp án đúng: ${tgt}`;
+    $(isL ? 'lSub' : 'tSub').textContent = 'Tiếp →'; saveLocal();
+  } else if (e.target.id === 'cdSugForm') {
+    e.preventDefault();
+    if (db && !user) { toast('Vui lòng đăng nhập để thực hiện thao tác này.', 'err'); return; }
+    const c = getComList().find(x => x.id === ui.activeComId);
+    const tm = $('cdSugT').value.trim(), mn = $('cdSugM').value.trim(); if (!c || !tm || !mn) return;
+    if (db && user && fbMod) {
+      await fbMod.updateDoc(fbMod.doc(db, 'community_decks', c.id), { suggestions: [...(c.suggestions || []), { term: tm, meaning: mn }] });
+      clearComCache(); await loadCommunityDecks(true); openComDetail(c.id);
+    } else { c.suggestions = [...(c.suggestions || []), { term: tm, meaning: mn }]; persist(); openComDetail(c.id); }
+    $('cdSugT').value = ''; $('cdSugM').value = ''; toast('Đã gửi đề xuất!', 'ok');
+  } else if (e.target.id === 'cdComForm') {
+    e.preventDefault();
+    if (db && !user) { toast('Vui lòng đăng nhập để thực hiện thao tác này.', 'err'); return; }
+    const c = getComList().find(x => x.id === ui.activeComId);
+    const tx = $('cdComIn').value.trim(); if (!c || !tx) return;
+    const cm = { author: data.displayName || user?.displayName || 'Học viên', text: tx, ts: Date.now() };
+    if (db && user && fbMod) {
+      await fbMod.updateDoc(fbMod.doc(db, 'community_decks', c.id), { comments: [cm, ...(c.comments || [])] });
+      clearComCache(); await loadCommunityDecks(true); openComDetail(c.id);
+    } else { c.comments = [cm, ...(c.comments || [])]; persist(); openComDetail(c.id); }
+    $('cdComIn').value = '';
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+  if (e.key?.toLowerCase() === 'm') { data.muted = !data.muted; saveLocal(); renderChrome(); return; }
+  if (ui.page === 'study' && !$('studySession').classList.contains('hidden') && (sess.mode === 'flashcard' || sess.mode === 'srs')) {
+    if (e.code === 'Space') { e.preventDefault(); sess.flipped = !sess.flipped; Sfx.flip(); $('fcInner')?.classList.toggle('flipped', sess.flipped); }
+    else if (e.key === 'ArrowLeft' && sess.idx > 0) { sess.idx--; renderSession(); }
+    else if (e.key === 'ArrowRight') { sess.idx++; renderSession(); }
+  }
+});
+
+// Boot
+hydrateIcons(); renderChrome(); setPage('study'); initFirebase();
+</script>
+</body>
+</html>
