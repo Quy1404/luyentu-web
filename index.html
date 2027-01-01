@@ -1290,16 +1290,62 @@ const AiEng = {
       throw new Error('Dữ liệu AI trả về không hợp lệ.');
     }
   },
-  async call(parts, expectJson = false) {
-    const key = data.aiKey || '';
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`;
-    const body = { contents: [{ role: 'user', parts }] };
-    if (expectJson) body.generationConfig = { responseMimeType: 'application/json' };
-    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-    if (!res.ok) throw new Error('Không gọi được AI. Kiểm tra Gemini API Key trong Cài đặt nếu dùng độc lập.');
+ async call(parts, expectJson = false) {
+    const key = String(data.aiKey || '').trim();
+    if (!key) throw new Error('Chưa nhập Gemini API Key trong Tài khoản & Cài đặt.');
+
+    const input = typeof parts === 'string'
+      ? parts
+      : (Array.isArray(parts)
+          ? parts.map(p => (typeof p === 'string' ? p : (p?.text || ''))).filter(Boolean).join('\n')
+          : '');
+    if (!input) throw new Error('Nội dung gửi cho AI đang trống.');
+
+    const url = 'https://generativelanguage.googleapis.com/v1beta/interactions';
+    const body = {
+      model: 'gemini-4-hydrogen',
+      input
+    };
+
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': key
+      },
+      body: JSON.stringify(body)
+    });
+
+    if (!res.ok) {
+      let detail = '';
+      try {
+        const errJson = await res.json();
+        detail = errJson?.error?.message || errJson?.message || '';
+      } catch {}
+      throw new Error(`Lỗi AI (${res.status}): ${detail || 'Kiểm tra lại API Key hoặc model.'}`);
+    }
+
     const j = await res.json();
-    const txt = j?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-    if (!txt) throw new Error('AI không trả về nội dung.');
+    const outputs = Array.isArray(j?.outputs) ? j.outputs : [];
+    const textFromOutputs = outputs
+      .filter(o => o?.type === 'text' && typeof o?.text === 'string')
+      .map(o => o.text)
+      .join('\n')
+      .trim();
+    const fallbackOutputs = outputs
+      .filter(o => o?.type !== 'thought' && typeof o?.text === 'string')
+      .map(o => o.text)
+      .join('\n')
+      .trim();
+    const txt = textFromOutputs
+      || fallbackOutputs
+      || (typeof j?.output_text === 'string' ? j.output_text.trim() : '')
+      || j?.candidates?.[0]?.content?.parts?.[0]?.text
+      || '';
+
+    if (!txt) {
+      throw new Error(`AI không trả về nội dung (${Object.keys(j || {}).join(', ') || 'trống'}).`);
+    }
     return expectJson ? this.parse(txt) : txt.trim();
   },
   async enrichOne(term) {
